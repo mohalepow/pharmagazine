@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1130">
+    <rect width="800" height="1130" fill="#FFFFFF"/>
+    <rect width="800" height="310" fill="#0F2342"/>
+    <circle cx="120" cy="150" r="160" fill="#2EC4B6" opacity="0.14"/>
+    <rect x="550" y="64" width="186" height="36" rx="18" fill="#2EC4B6" fill-opacity="0.22"/>
+    <text x="643" y="88" text-anchor="middle" fill="#8ECAE6" font-family="Cairo, Tahoma, sans-serif" font-size="16" font-weight="700">ملف العدد • تقنية صحية</text>
+    <text x="736" y="175" text-anchor="end" fill="#FFFFFF" font-family="Cairo, Tahoma, sans-serif" font-size="44" font-weight="800">الذكاء الاصطناعي في الصيدلة</text>
+    <text x="736" y="230" text-anchor="end" fill="#A8D4EC" font-family="Cairo, Tahoma, sans-serif" font-size="22">من اكتشاف الجزيئات إلى الرعاية الصيدلانية المخصصة لكل مريض</text>
+    <g font-family="Cairo, Tahoma, sans-serif" font-size="22" fill="#243B55" text-anchor="end">
+      <text x="736" y="390">يشهد قطاع الصيدلة تحولاً جذرياً بفضل تقنيات التعلم الآلي والذكاء الاصطناعي،</text>
+      <text x="736" y="434">حيث بات بإمكان الباحثين محاكاة ملايين المركبات الكيميائية خلال أيام معدودة</text>
+      <text x="736" y="478">بدلاً من سنوات طويلة في المختبرات التقليدية.</text>
+    </g>
+    <g transform="translate(64, 530)">
+      <rect width="320" height="210" rx="18" fill="#F2F8FC" stroke="#D7E7F4"/>
+      <text x="290" y="52" text-anchor="end" fill="#0F2342" font-family="Cairo, Tahoma, sans-serif" font-size="23" font-weight="700">الصيدلة الدقيقة</text>
+      <text x="290" y="96" text-anchor="end" fill="#486581" font-family="Cairo, Tahoma, sans-serif" font-size="18">تحليل البيانات الجينية لاختيار</text>
+      <text x="290" y="128" text-anchor="end" fill="#486581" font-family="Cairo, Tahoma, sans-serif" font-size="18">الجرعة الأنسب وتقليل الأعراض</text>
+      <text x="290" y="160" text-anchor="end" fill="#486581" font-family="Cairo, Tahoma, sans-serif" font-size="18">الجانبية للمرضى بدقة عالية.</text>
+      <rect x="352" width="320" height="210" rx="18" fill="#F2FBF9" stroke="#CBECE6"/>
+      <text x="642" y="52" text-anchor="end" fill="#0F2342" font-family="Cairo, Tahoma, sans-serif" font-size="23" font-weight="700">اكتشاف الدواء</text>
+      <text x="642" y="96" text-anchor="end" fill="#486581" font-family="Cairo, Tahoma, sans-serif" font-size="18">تسريع مراحل التجارب ما قبل</text>
+      <text x="642" y="128" text-anchor="end" fill="#486581" font-family="Cairo, Tahoma, sans-serif" font-size="18">السريرية والتنبؤ بالتداخلات</text>
+      <text x="642" y="160" text-anchor="end" fill="#486581" font-family="Cairo, Tahoma, sans-serif" font-size="18">الدوائية قبل حدوثها.</text>
+    </g>
+    <rect x="64" y="790" width="672" height="175" rx="18" fill="#0F2342" fill-opacity="0.05" stroke="#8ECAE6"/>
+    <text x="704" y="842" text-anchor="end" fill="#0F2342" font-family="Cairo, Tahoma, sans-serif" font-size="22" font-weight="700">هل يستبدل الذكاء الاصطناعي الصيدلي؟</text>
+    <text x="704" y="888" text-anchor="end" fill="#334E68" font-family="Cairo, Tahoma, sans-serif" font-size="20">الإجابة القاطعة: لا؛ بل يمكّنه من التركيز على الرعاية الإكلينيكية والتواصل</text>
+    <text x="704" y="924" text-anchor="end" fill="#334E68" font-family="Cairo, Tahoma, sans-serif" font-size="20">الإنساني المباشر مع المريض لاتخاذ قرارات علاجية أكثر أماناً وفعالية.</text>
+    <line x1="64" y1="1035" x2="736" y2="1035" stroke="#D7E6F2" stroke-width="1.5"/>
+    <text x="736" y="1076" text-anchor="end" fill="#5A7391" font-family="Cairo, Tahoma, sans-serif" font-size="17">PHARMagazine — تقنية صحية</text>
+    <text x="64" y="1076" text-anchor="start" fill="#0F2342" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700">04</text>
+  </svg>

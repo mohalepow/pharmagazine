@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0" />
+  <title>قارئ المجلة التفاعلي | PHARMagazine</title>
+  <link rel="icon" type="image/jpeg" href="./assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/reader.css" />
+</head>
+<body>
+  <div class="reader-shell" id="readerShell">
+    <!-- Top Toolbar -->
+    <header class="reader-topbar">
+      <div class="topbar-right">
+        <a href="./index.html" class="back-btn" title="العودة للمكتبة">
+          <span>→</span>
+          <span class="btn-label-desktop">المكتبة</span>
+        </a>
+        <div class="reader-brand">
+          <img src="./assets/logo.jpg" alt="PHARMagazine" />
+          <div class="reader-title-wrap">
+            <div class="reader-title" id="issueTitle">جاري التحميل...</div>
+            <div class="reader-sub" id="issueSubtitle">PHARMagazine • جامعة أم القرى</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="thumbsToggleBtn" class="tool-btn" title="فهرس الصفحات">
+          <span>📑</span>
+          <span class="btn-label-desktop">الصفحات</span>
+        </button>
+        <button id="soundToggleBtn" class="tool-btn active" title="صوت تقليب الورق">
+          <span id="soundIcon">🔊</span>
+        </button>
+        <button id="shareBtn" class="tool-btn" title="مشاركة رابط الإصدار">
+          <span>🔗</span>
+          <span class="btn-label-desktop">مشاركة</span>
+        </button>
+        <a id="downloadBtn" href="#" target="_blank" rel="noopener noreferrer" download class="tool-btn" style="display:none;" title="تحميل ملف PDF">
+          <span>⬇️</span>
+          <span class="btn-label-desktop">PDF</span>
+        </a>
+        <button id="fullscreenBtn" class="tool-btn" title="ملء الشاشة">
+          <span>⛶</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Flipbook Stage -->
+    <main class="reader-stage" id="readerStage">
+      <div id="flipHint" class="flip-hint">اسحب طرف الصفحة أو اضغط على الحواف لتقليب المجلة ككتاب حقيقي 📖</div>
+
+      <button id="prevArrow" class="side-arrow right" aria-label="الصفحة السابقة" title="الصفحة السابقة">›</button>
+      <button id="nextArrow" class="side-arrow left" aria-label="الصفحة التالية" title="الصفحة التالية">‹</button>
+
+      <div class="zoom-container" id="zoomContainer">
+        <div id="flipbook"></div>
+      </div>
+
+      <div id="readerLoader" class="reader-loader">
+        <div class="spinner"></div>
+        <div id="loaderText" style="font-weight:700;font-size:1rem;">جاري تجهيز صفحات المجلة...</div>
+        <div style="font-size:0.84rem;color:var(--text-muted);">PHARMagazine • تجربة تصفح واقعية</div>
+      </div>
+    </main>
+
+    <!-- Bottom Controls Dock -->
+    <footer class="reader-dock">
+      <div class="dock-group">
+        <button id="firstPageBtn" class="tool-btn" title="الغلاف الأول">⏭</button>
+        <button id="prevPageBtn" class="tool-btn" title="السابق">السابق</button>
+        <button id="nextPageBtn" class="tool-btn" title="التالي">التالي</button>
+        <button id="lastPageBtn" class="tool-btn" title="الصفحة الأخيرة">⏮</button>
+      </div>
+
+      <div class="page-slider-wrap">
+        <input id="pageSlider" class="page-slider" type="range" min="1" max="1" value="1" />
+        <div id="pageIndicator" class="page-indicator">صفحة 1 من 1</div>
+      </div>
+
+      <div class="dock-group">
+        <button id="zoomOutBtn" class="tool-btn" title="تصغير">−</button>
+        <button id="zoomResetBtn" class="tool-btn en-font" title="إعادة الحجم">100%</button>
+        <button id="zoomInBtn" class="tool-btn" title="تكبير">+</button>
+        <span class="reader-credit reader-credit-desktop">MADE BY @dr0ghost</span>
+      </div>
+    </footer>
+
+    <!-- Thumbnails Drawer -->
+    <aside id="thumbsDrawer" class="thumbs-drawer" aria-hidden="true">
+      <div class="thumbs-header">
+        <span>مصغّرات الصفحات</span>
+        <button id="closeThumbsBtn" class="tool-btn" style="height:32px;min-width:32px;">✕</button>
+      </div>
+      <div id="thumbsGrid" class="thumbs-grid"></div>
+    </aside>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <!-- Local Vendor Libraries + Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./js/config.js"></script>
+  <script src="./js/supabase-client.js"></script>
+  <script src="./vendor/page-flip/page-flip.browser.js"></script>
+  <script src="./vendor/pdfjs/pdf.min.js"></script>
+  <script src="./js/reader.js"></script>
+</body>
+</html>

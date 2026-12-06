@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة التحكم | PHARMagazine</title>
+  <link rel="icon" type="image/jpeg" href="./assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/admin.css" />
+</head>
+<body>
+  <!-- Login Screen -->
+  <section id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <img src="./assets/logo.jpg" alt="PHARMagazine" class="login-logo" />
+      <h1>لوحة تحكم <span class="en-font">PHARMagazine</span></h1>
+      <p>إدارة ونشر إصدارات مجلة نادي الصيدلة الطلابي عبر Supabase</p>
+
+      <!-- Setup Notice if Supabase not yet configured -->
+      <div id="setupNotice" style="display:none;text-align:right;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:14px;padding:0.95rem 1rem;margin-bottom:1.1rem;font-size:0.84rem;line-height:1.65;">
+        <strong style="display:block;margin-bottom:0.35rem;">⚠️ لم يتم ربط Supabase بعد</strong>
+        1. أنشئ مشروعاً في Supabase ونفّذ ملف <code class="en-font">supabase/schema.sql</code> في SQL Editor.<br />
+        2. أضف حساب مشرف (Email + Password) من <strong>Authentication → Users</strong>.<br />
+        3. ضع <code class="en-font">SUPABASE_URL</code> و<code class="en-font">SUPABASE_ANON_KEY</code> داخل ملف <code class="en-font">js/config.js</code>.
+      </div>
+
+      <form id="loginForm">
+        <input
+          id="emailInput"
+          type="email"
+          class="input-field"
+          placeholder="البريد الإلكتروني للمشرف"
+          required
+          autocomplete="email"
+          style="margin-bottom:0.7rem;"
+        />
+        <input
+          id="passwordInput"
+          type="password"
+          class="input-field"
+          placeholder="كلمة المرور"
+          required
+          autocomplete="current-password"
+        />
+        <button type="submit" id="loginBtn" class="btn btn-primary" style="width:100%;margin-top:0.9rem;">
+          تسجيل الدخول
+        </button>
+        <div id="loginError" class="error-msg"></div>
+      </form>
+
+      <div style="margin-top:1.2rem;display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;font-size:0.84rem;color:var(--text-muted);">
+        <a href="./index.html" style="color:var(--navy-800);font-weight:700;text-decoration:none;">← العودة للموقع</a>
+        <span class="en-font" style="font-weight:800;color:var(--navy-900);">MADE BY @dr0ghost</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Admin Dashboard -->
+  <div id="adminLayout" class="admin-layout hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="./assets/logo.jpg" alt="PHARMagazine" />
+        <div>
+          <strong class="en-font" style="display:block;font-size:1.05rem;">PHARMagazine</strong>
+          <small style="color:#8ecae6;font-size:0.76rem;">لوحة التحكم السحابية</small>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="issuesTab">
+          <span>📚 إدارة الإصدارات</span>
+        </button>
+        <button class="nav-item" data-tab="messagesTab">
+          <span>✉️ الرسائل والمشاركات</span>
+          <span id="unreadBadge" class="nav-badge" style="display:none;">0</span>
+        </button>
+        <button class="nav-item" data-tab="settingsTab">
+          <span>⚙️ إعدادات الموقع</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="./index.html" target="_blank" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(142,202,230,0.28);">
+          🌐 معاينة الموقع
+        </a>
+        <button id="logoutBtn" class="btn btn-danger btn-sm">تسجيل الخروج</button>
+        <div class="credit-pill">MADE BY @dr0ghost</div>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <!-- Tab 1: Issues Management -->
+      <section id="issuesTab" class="tab-panel">
+        <div class="page-header">
+          <div>
+            <h2>إدارة إصدارات المجلة</h2>
+            <p style="color:var(--text-muted);font-size:0.9rem;">ارفع ملف PDF أو صور الصفحات مباشرة إلى Supabase ليظهر فوراً ككتاب ثلاثي الأبعاد</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span>إجمالي الإصدارات</span>
+            <strong id="statTotalIssues">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>الإصدارات المنشورة</span>
+            <strong id="statPublishedIssues">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>إجمالي القراءات</span>
+            <strong id="statTotalViews">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>الرسائل الواردة</span>
+            <strong id="statTotalMessages">0</strong>
+          </div>
+        </div>
+
+        <!-- Upload New Issue Card -->
+        <div class="card">
+          <div class="card-title">
+            <span>➕ رفع ونشر إصدار جديد</span>
+            <div class="mode-tabs">
+              <button type="button" class="mode-tab active" data-mode="pdf">ملف PDF كامل</button>
+              <button type="button" class="mode-tab" data-mode="images">صور صفحات (JPG/PNG)</button>
+            </div>
+          </div>
+
+          <form id="uploadIssueForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="issueTitle">عنوان الإصدار *</label>
+                <input id="issueTitle" name="title" type="text" class="input-field" required placeholder="مثال: الإصدار العاشر — مستقبل الصيدلة الإكلينيكية" />
+              </div>
+              <div class="form-group">
+                <label for="issueNumber">رقم الإصدار *</label>
+                <input id="issueNumber" name="issueNumber" type="text" class="input-field" required placeholder="مثال: 10" />
+              </div>
+              <div class="form-group">
+                <label for="issueCategory">التصنيف</label>
+                <input id="issueCategory" name="category" type="text" class="input-field" value="الإصدار السنوي" placeholder="إصدار دوري / عدد خاص" />
+              </div>
+              <div class="form-group">
+                <label for="issueDate">تاريخ النشر</label>
+                <input id="issueDate" name="publishDate" type="date" class="input-field" />
+              </div>
+              <div class="form-group">
+                <label for="issueDirection">اتجاه تقليب الكتاب</label>
+                <select id="issueDirection" name="direction" class="input-field">
+                  <option value="rtl" selected>عربي — من اليمين إلى اليسار (RTL)</option>
+                  <option value="ltr">إنجليزي — من اليسار إلى اليمين (LTR)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="issueSubtitle">عنوان فرعي مختصر</label>
+                <input id="issueSubtitle" name="subtitle" type="text" class="input-field" placeholder="مثال: عدد خاص باليوم العالمي للصيدلي" />
+              </div>
+              <div class="form-group full">
+                <label for="issueDesc">وصف الإصدار</label>
+                <textarea id="issueDesc" name="description" rows="2" class="input-field" placeholder="نبذة عن أبرز مواضيع ومقالات هذا العدد..."></textarea>
+              </div>
+
+              <!-- PDF Dropzone -->
+              <div id="pdfUploadSection" class="form-group full">
+                <label>ملف المجلة (PDF) * — يُرفع مباشرة إلى Supabase Storage</label>
+                <label class="dropzone" id="pdfDropzone">
+                  <input id="pdfInput" type="file" accept="application/pdf,.pdf" />
+                  <div style="font-size:1.8rem;margin-bottom:0.35rem;">📄</div>
+                  <strong id="pdfFileLabel" style="display:block;">اضغط هنا لاختيار ملف PDF أو اسحبه وأفلته</strong>
+                  <small style="color:var(--text-muted);">سيتم استخراج الغلاف وعدد الصفحات تلقائياً من الصفحة الأولى</small>
+                </label>
+              </div>
+
+              <!-- Images Dropzone -->
+              <div id="imagesUploadSection" class="form-group full" style="display:none;">
+                <label>صور صفحات المجلة (مرتبة بالاسم) *</label>
+                <label class="dropzone" id="imagesDropzone">
+                  <input id="pagesInput" type="file" accept="image/*" multiple />
+                  <div style="font-size:1.8rem;margin-bottom:0.35rem;">🖼️</div>
+                  <strong id="pagesFileLabel" style="display:block;">اضغط لاختيار جميع صور الصفحات</strong>
+                  <small style="color:var(--text-muted);">يفضل تسمية الصفحات بالتسلسل: 01.jpg, 02.jpg, ...</small>
+                </label>
+              </div>
+
+              <!-- Optional Custom Cover -->
+              <div class="form-group full">
+                <label for="coverInput">صورة غلاف مخصصة (اختياري — في حال تركها فارغة يُستخدم الغلاف التلقائي)</label>
+                <input id="coverInput" type="file" accept="image/*" class="input-field" />
+                <div id="coverPreviewBox" class="cover-preview-box" style="display:none;">
+                  <img id="coverPreviewImg" src="" alt="معاينة الغلاف" />
+                  <div>
+                    <strong id="coverPreviewText" style="display:block;font-size:0.88rem;">تم تجهيز الغلاف تلقائياً</strong>
+                    <small id="detectedPagesText" style="color:var(--text-muted);"></small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group full">
+                <div class="checkbox-row">
+                  <label><input id="issueFeatured" type="checkbox" checked /> تعيين كإصدار مميز في الواجهة الرئيسية</label>
+                  <label><input id="issuePublished" type="checkbox" checked /> نشر فوري للقرّاء</label>
+                  <label><input id="issueAllowDownload" type="checkbox" checked /> السماح بتحميل ملف PDF</label>
+                </div>
+              </div>
+            </div>
+
+            <div id="uploadProgressWrap" class="progress-wrap">
+              <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:700;margin-bottom:0.35rem;">
+                <span id="uploadStepLabel">جاري الرفع إلى Supabase...</span>
+                <span id="uploadProgressText">0%</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div id="uploadProgressFill" class="progress-bar-fill"></div>
+              </div>
+            </div>
+
+            <div style="margin-top:1.2rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+              <button type="submit" id="publishBtn" class="btn btn-accent">🚀 رفع ونشر الإصدار الآن</button>
+              <div id="uploadStatus"></div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Existing Issues List -->
+        <div class="card">
+          <div class="card-title">
+            <span>📚 الإصدارات الحالية في قاعدة البيانات</span>
+            <button id="refreshIssuesBtn" class="btn btn-outline btn-sm">تحديث</button>
+          </div>
+          <div id="adminIssuesList" class="issues-list">
+            <div style="color:var(--text-muted);text-align:center;padding:2rem;">جاري التحميل...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Messages -->
+      <section id="messagesTab" class="tab-panel hidden">
+        <div class="page-header">
+          <div>
+            <h2>الرسائل والمشاركات الواردة</h2>
+            <p style="color:var(--text-muted);font-size:0.9rem;">مقالات ومقترحات القرّاء المرسلة من صفحة التواصل</p>
+          </div>
+        </div>
+        <div class="card">
+          <div id="messagesList">جاري التحميل...</div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Settings -->
+      <section id="settingsTab" class="tab-panel hidden">
+        <div class="page-header">
+          <div>
+            <h2>إعدادات الموقع والحماية</h2>
+            <p style="color:var(--text-muted);font-size:0.9rem;">تعديل الشريط الإعلاني وبيانات المجلة وكلمة مرور المشرف</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📝 بيانات المجلة والشريط الإعلاني</div>
+          <form id="settingsForm">
+            <div class="form-grid">
+              <div class="form-group full">
+                <label for="setAnnouncement">نص الشريط الإعلاني العلوي</label>
+                <input id="setAnnouncement" type="text" class="input-field" />
+              </div>
+              <div class="form-group full">
+                <label style="display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;">
+                  <input id="setAnnouncementActive" type="checkbox" /> إظهار الشريط الإعلاني في أعلى الموقع
+                </label>
+              </div>
+              <div class="form-group full">
+                <label for="setBio">النبذة التعريفية بالمجلة</label>
+                <textarea id="setBio" rows="3" class="input-field"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="setEmail">البريد الإلكتروني الرسمي</label>
+                <input id="setEmail" type="email" class="input-field" />
+              </div>
+              <div class="form-group">
+                <label for="setXUrl">رابط حساب X (تويتر)</label>
+                <input id="setXUrl" type="url" class="input-field" />
+              </div>
+            </div>
+            <div style="margin-top:1.1rem;display:flex;align-items:center;gap:1rem;">
+              <button type="submit" class="btn btn-primary">حفظ الإعدادات</button>
+              <div id="settingsStatus"></div>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🔐 تغيير كلمة مرور حساب المشرف</div>
+          <form id="passwordForm">
+            <div class="form-grid">
+              <div class="form-group full">
+                <label for="newPass">كلمة المرور الجديدة (6 أحرف على الأقل)</label>
+                <input id="newPass" type="password" class="input-field" required minlength="6" />
+              </div>
+            </div>
+            <div style="margin-top:1.1rem;display:flex;align-items:center;gap:1rem;">
+              <button type="submit" class="btn btn-primary">تحديث كلمة المرور</button>
+              <div id="passwordStatus"></div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Edit Issue Modal -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <div class="card-title">
+        <span>✏️ تعديل بيانات الإصدار</span>
+        <button id="closeEditModal" class="btn btn-outline btn-sm">✕</button>
+      </div>
+      <form id="editIssueForm">
+        <input id="editId" type="hidden" />
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="editTitle">العنوان</label>
+            <input id="editTitle" type="text" class="input-field" required />
+          </div>
+          <div class="form-group">
+            <label for="editNumber">رقم الإصدار</label>
+            <input id="editNumber" type="text" class="input-field" />
+          </div>
+          <div class="form-group">
+            <label for="editCategory">التصنيف</label>
+            <input id="editCategory" type="text" class="input-field" />
+          </div>
+          <div class="form-group">
+            <label for="editDate">تاريخ النشر</label>
+            <input id="editDate" type="date" class="input-field" />
+          </div>
+          <div class="form-group">
+            <label for="editDirection">الاتجاه</label>
+            <select id="editDirection" class="input-field">
+              <option value="rtl">عربي (RTL)</option>
+              <option value="ltr">إنجليزي (LTR)</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="editDesc">الوصف</label>
+            <textarea id="editDesc" rows="3" class="input-field"></textarea>
+          </div>
+          <div class="form-group full">
+            <label for="editCover">تغيير صورة الغلاف (اختياري)</label>
+            <input id="editCover" type="file" accept="image/*" class="input-field" />
+          </div>
+          <div class="form-group full">
+            <div class="checkbox-row">
+              <label><input id="editFeatured" type="checkbox" /> إصدار مميز</label>
+              <label><input id="editPublished" type="checkbox" /> منشور للقرّاء</label>
+              <label><input id="editAllowDownload" type="checkbox" /> السماح بتحميل PDF</label>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:1.2rem;display:flex;justify-content:flex-end;gap:0.6rem;">
+          <button type="button" id="cancelEditBtn" class="btn btn-outline">إلغاء</button>
+          <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./js/config.js"></script>
+  <script src="./js/supabase-client.js"></script>
+  <script src="./vendor/pdfjs/pdf.min.js"></script>
+  <script src="./js/admin.js"></script>
+</body>
+</html>

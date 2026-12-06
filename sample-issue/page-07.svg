@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1130">
+    <rect width="800" height="1130" fill="#F4F8FC"/>
+    <rect width="800" height="18" fill="#2EC4B6"/>
+    <text x="736" y="125" text-anchor="end" fill="#0F2342" font-family="Cairo, Tahoma, sans-serif" font-size="44" font-weight="800">معلومة دوائية في دقيقة</text>
+    <text x="736" y="170" text-anchor="end" fill="#5A7391" font-family="Cairo, Tahoma, sans-serif" font-size="21">حقائق مبسطة تصحح مفاهيم شائعة حول استخدام الأدوية</text>
+    <g transform="translate(64, 230)">
+      <rect width="672" height="220" rx="20" fill="#FFFFFF" stroke="#D7E6F2" stroke-width="1.5"/>
+      <rect x="512" y="26" width="130" height="34" rx="17" fill="#E6F7F5"/>
+      <text x="577" y="49" text-anchor="middle" fill="#0F766E" font-family="Cairo, Tahoma, sans-serif" font-size="16" font-weight="700">المضادات الحيوية</text>
+      <text x="642" y="104" text-anchor="end" fill="#0F2342" font-family="Cairo, Tahoma, sans-serif" font-size="24" font-weight="700">لا تعالج نزلات البرد والإنفلونزا الفيروسية</text>
+      <text x="642" y="148" text-anchor="end" fill="#486581" font-family="Cairo, Tahoma, sans-serif" font-size="19">المضاد الحيوي مخصص للعدوى البكتيرية فقط، واستخدامه العشوائي</text>
+      <text x="642" y="182" text-anchor="end" fill="#486581" font-family="Cairo, Tahoma, sans-serif" font-size="19">يرفع خطر مقاومة البكتيريا ويجعل العلاج أصعب مستقبلاً.</text>
+    </g>
+    <g transform="translate(64, 480)">
+      <rect width="672" height="220" rx="20" fill="#FFFFFF" stroke="#D7E6F2" stroke-width="1.5"/>
+      <rect x="512" y="26" width="130" height="34" rx="17" fill="#EAF4FB"/>
+      <text x="577" y="49" text-anchor="middle" fill="#0F2342" font-family="Cairo, Tahoma, sans-serif" font-size="16" font-weight="700">المشروبات والدواء</text>
+      <text x="642" y="104" text-anchor="end" fill="#0F2342" font-family="Cairo, Tahoma, sans-serif" font-size="24" font-weight="700">الماء هو الخيار الأفضل لتناول الأقراص</text>
+      <text x="642" y="148" text-anchor="end" fill="#486581" font-family="Cairo, Tahoma, sans-serif" font-size="19">بعض العصائر مثل الجريب فروت أو المشروبات الغنية بالكافيين قد</text>
+      <text x="642" y="182" text-anchor="end" fill="#486581" font-family="Cairo, Tahoma, sans-serif" font-size="19">تتداخل مع امتصاص الدواء أو تزيد من آثاره الجانبية.</text>
+    </g>
+    <g transform="translate(64, 730)">
+      <rect width="672" height="220" rx="20" fill="#FFFFFF" stroke="#D7E6F2" stroke-width="1.5"/>
+      <rect x="512" y="26" width="130" height="34" rx="17" fill="#FEF6E4"/>
+      <text x="577" y="49" text-anchor="middle" fill="#9A6700" font-family="Cairo, Tahoma, sans-serif" font-size="16" font-weight="700">توقف الدواء</text>
+      <text x="642" y="104" text-anchor="end" fill="#0F2342" font-family="Cairo, Tahoma, sans-serif" font-size="24" font-weight="700">أكمل الخطة العلاجية حتى لو شعرت بتحسن</text>
+      <text x="642" y="148" text-anchor="end" fill="#486581" font-family="Cairo, Tahoma, sans-serif" font-size="19">إيقاف بعض الأدوية فجأة دون مراجعة الطبيب أو الصيدلي قد يؤدي</text>
+      <text x="642" y="182" text-anchor="end" fill="#486581" font-family="Cairo, Tahoma, sans-serif" font-size="19">إلى عودة الأعراض بقوة أكبر أو حدوث مضاعفات غير مرغوبة.</text>
+    </g>
+    <line x1="64" y1="1035" x2="736" y2="1035" stroke="#D7E6F2" stroke-width="1.5"/>
+    <text x="736" y="1076" text-anchor="end" fill="#5A7391" font-family="Cairo, Tahoma, sans-serif" font-size="17">PHARMagazine — معلومة دوائية</text>
+    <text x="64" y="1076" text-anchor="start" fill="#0F2342" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700">07</text>
+  </svg>

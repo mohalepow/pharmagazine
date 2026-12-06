@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1130">
+    <rect width="800" height="1130" fill="#FBFDFE"/>
+    <rect width="800" height="18" fill="#0F2342"/>
+    <rect x="64" y="72" width="180" height="36" rx="18" fill="#E6F4FA"/>
+    <text x="154" y="96" text-anchor="middle" fill="#0F2342" font-family="Cairo, Tahoma, sans-serif" font-size="17" font-weight="700">كلمة هيئة التحرير</text>
+    <text x="736" y="175" text-anchor="end" fill="#0F2342" font-family="Cairo, Tahoma, sans-serif" font-size="44" font-weight="800">رسالتنا لكم في هذا الإصدار</text>
+    <rect x="556" y="198" width="180" height="5" rx="2.5" fill="#2EC4B6"/>
+    <rect x="64" y="250" width="672" height="150" rx="18" fill="#0F2342"/>
+    <text x="700" y="308" text-anchor="end" fill="#8ECAE6" font-family="Cairo, Tahoma, sans-serif" font-size="24" font-weight="700">«إلى اللانهائية وما بعدها — نحو صيدلة تُلهم المجتمع»</text>
+    <text x="700" y="356" text-anchor="end" fill="#E6F1F8" font-family="Cairo, Tahoma, sans-serif" font-size="20">أسرة مجلة PHARMagazine • نادي الصيدلة الطلابي بجامعة أم القرى</text>
+    <g font-family="Cairo, Tahoma, sans-serif" font-size="20" fill="#23395B" text-anchor="end">
+      <text x="720" y="470">أعزاءنا القرّاء والمهتمين بالشأن الصحي والصيدلاني،</text>
+      <text x="720" y="522">نضع بين أيديكم الإصدار التاسع من مجلة PHARMagazine بحلّة تفاعلية جديدة</text>
+      <text x="720" y="566">تتيح لكم تصفح صفحاتنا بسلاسة وكأنكم تمسكون بنسخة ورقية حقيقية.</text>
+      <text x="720" y="636">منذ انطلاقتنا عام 2015 في رحاب جامعة أم القرى بمكة المكرمة، حملنا على عاتقنا</text>
+      <text x="720" y="680">رسالة تبسيط المعلومة الدوائية والصحية وتقديمها بأسلوب شيّق وموثوق يجمع بين</text>
+      <text x="720" y="724">الدقة العلمية والجمال التحريري.</text>
+      <text x="720" y="794">في هذا العدد، نسلّط الضوء على أبرز التقنيات الحديثة في عالم الصيدلة، ونوثّق</text>
+      <text x="720" y="838">منجزات طلاب وطالبات كلية الصيدلة، إلى جانب نصائح دوائية يومية تهم الجميع.</text>
+    </g>
+    <line x1="64" y1="1035" x2="736" y2="1035" stroke="#D7E6F2" stroke-width="1.5"/>
+    <text x="736" y="1076" text-anchor="end" fill="#5A7391" font-family="Cairo, Tahoma, sans-serif" font-size="17">PHARMagazine — جامعة أم القرى</text>
+    <text x="64" y="1076" text-anchor="start" fill="#0F2342" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700">02</text>
+  </svg>

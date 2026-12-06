@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1130">
+    <rect width="800" height="1130" fill="#FFFFFF"/>
+    <rect width="800" height="18" fill="#8ECAE6"/>
+    <text x="736" y="125" text-anchor="end" fill="#0F2342" font-family="Cairo, Tahoma, sans-serif" font-size="44" font-weight="800">منجزات نادي الصيدلة الطلابي</text>
+    <text x="736" y="170" text-anchor="end" fill="#5A7391" font-family="Cairo, Tahoma, sans-serif" font-size="21">بصمة طلاب وطالبات كلية الصيدلة بجامعة أم القرى في خدمة المجتمع</text>
+    <g transform="translate(64, 225)">
+      <rect width="210" height="150" rx="18" fill="#0F2342"/>
+      <text x="105" y="74" text-anchor="middle" fill="#8ECAE6" font-family="Segoe UI, sans-serif" font-size="44" font-weight="800">+10</text>
+      <text x="105" y="118" text-anchor="middle" fill="#FFFFFF" font-family="Cairo, Tahoma, sans-serif" font-size="19">سنوات من العطاء</text>
+      <rect x="231" width="210" height="150" rx="18" fill="#14355E"/>
+      <text x="336" y="74" text-anchor="middle" fill="#2EC4B6" font-family="Segoe UI, sans-serif" font-size="44" font-weight="800">+45</text>
+      <text x="336" y="118" text-anchor="middle" fill="#FFFFFF" font-family="Cairo, Tahoma, sans-serif" font-size="19">حملة توعوية</text>
+      <rect x="462" width="210" height="150" rx="18" fill="#0F2342"/>
+      <text x="567" y="74" text-anchor="middle" fill="#E9C46A" font-family="Segoe UI, sans-serif" font-size="44" font-weight="800">+2K</text>
+      <text x="567" y="118" text-anchor="middle" fill="#FFFFFF" font-family="Cairo, Tahoma, sans-serif" font-size="19">متابع وقارئ</text>
+    </g>
+    <rect x="64" y="420" width="672" height="260" rx="22" fill="#F2F8FC" stroke="#D7E7F4"/>
+    <text x="700" y="478" text-anchor="end" fill="#0F2342" font-family="Cairo, Tahoma, sans-serif" font-size="28" font-weight="800">حملات التوعية في مكة المكرمة</text>
+    <text x="700" y="530" text-anchor="end" fill="#334E68" font-family="Cairo, Tahoma, sans-serif" font-size="21">يشارك أعضاء النادي بشكل دوري في تفعيل الأيام العالمية الصحية، مثل</text>
+    <text x="700" y="570" text-anchor="end" fill="#334E68" font-family="Cairo, Tahoma, sans-serif" font-size="21">اليوم العالمي للصيدلي، وحملات التوعية بمقاومة المضادات الحيوية،</text>
+    <text x="700" y="610" text-anchor="end" fill="#334E68" font-family="Cairo, Tahoma, sans-serif" font-size="21">وتقديم الاستشارات التثقيفية لزوار المراكز التجارية وضيوف الرحمن.</text>
+    <rect x="64" y="715" width="672" height="250" rx="22" fill="#0F2342"/>
+    <text x="700" y="775" text-anchor="end" fill="#8ECAE6" font-family="Cairo, Tahoma, sans-serif" font-size="27" font-weight="800">تطوير المهارات العلمية والإعلامية</text>
+    <text x="700" y="828" text-anchor="end" fill="#E2F1FA" font-family="Cairo, Tahoma, sans-serif" font-size="21">تُعد مجلة PHARMagazine منصة تدريبية رائدة تصقل مهارات الطلبة في</text>
+    <text x="700" y="868" text-anchor="end" fill="#E2F1FA" font-family="Cairo, Tahoma, sans-serif" font-size="21">الكتابة العلمية، والتصميم الجرافيكي، والتدقيق اللغوي، وإدارة المشاريع</text>
+    <text x="700" y="908" text-anchor="end" fill="#E2F1FA" font-family="Cairo, Tahoma, sans-serif" font-size="21">الإعلامية الصحية بأعلى معايير الاحترافية.</text>
+    <line x1="64" y1="1035" x2="736" y2="1035" stroke="#D7E6F2" stroke-width="1.5"/>
+    <text x="736" y="1076" text-anchor="end" fill="#5A7391" font-family="Cairo, Tahoma, sans-serif" font-size="17">PHARMagazine — أنشطة النادي</text>
+    <text x="64" y="1076" text-anchor="start" fill="#0F2342" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700">06</text>
+  </svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1130">
+    <defs>
+      <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#091930"/>
+        <stop offset="55%" stop-color="#102A4C"/>
+        <stop offset="100%" stop-color="#0B2340"/>
+      </linearGradient>
+      <linearGradient id="accent1" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#8ECAE6"/>
+        <stop offset="100%" stop-color="#2EC4B6"/>
+      </linearGradient>
+    </defs>
+    <rect width="800" height="1130" fill="url(#bg1)"/>
+    <circle cx="680" cy="160" r="220" fill="#8ECAE6" opacity="0.07"/>
+    <circle cx="120" cy="940" r="260" fill="#2EC4B6" opacity="0.08"/>
+    <path d="M0 780 Q 400 700 800 810 L 800 1130 L 0 1130 Z" fill="#071324" opacity="0.65"/>
+    <rect x="48" y="48" width="704" height="1034" rx="22" fill="none" stroke="#8ECAE6" stroke-opacity="0.28" stroke-width="2"/>
+    <rect x="510" y="88" width="200" height="46" rx="23" fill="#8ECAE6" fill-opacity="0.15" stroke="#8ECAE6" stroke-opacity="0.5"/>
+    <text x="610" y="118" text-anchor="middle" fill="#E2F1FA" font-family="Cairo, Tahoma, sans-serif" font-size="20" font-weight="700">الإصدار التاسع • 9</text>
+    <text x="90" y="118" text-anchor="start" fill="#8ECAE6" font-family="Segoe UI, sans-serif" font-size="18" font-weight="600" letter-spacing="2">UQU • MAKKAH</text>
+    <text x="400" y="265" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="78" font-weight="800" letter-spacing="3">PHARMagazine</text>
+    <rect x="240" y="292" width="320" height="5" rx="2.5" fill="url(#accent1)"/>
+    <text x="400" y="345" text-anchor="middle" fill="#B7DDF2" font-family="Cairo, Tahoma, sans-serif" font-size="28" font-weight="600">مجلة نادي الصيدلة الطلابي بجامعة أم القرى</text>
+    <g transform="translate(400, 560)">
+      <circle r="145" fill="#14355E" stroke="#8ECAE6" stroke-opacity="0.35" stroke-width="2"/>
+      <circle r="115" fill="none" stroke="#2EC4B6" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="8 8"/>
+      <g transform="rotate(-35)">
+        <rect x="-85" y="-36" width="170" height="72" rx="36" fill="#8ECAE6"/>
+        <path d="M0 -36 L49 -36 A36 36 0 0 1 49 36 L0 36 Z" fill="#2EC4B6"/>
+        <rect x="-64" y="-18" width="48" height="10" rx="5" fill="#FFFFFF" opacity="0.55"/>
+      </g>
+      <circle cx="-130" cy="-90" r="10" fill="#E9C46A"/>
+      <circle cx="135" cy="70" r="8" fill="#8ECAE6"/>
+      <circle cx="115" cy="-105" r="6" fill="#2EC4B6"/>
+    </g>
+    <text x="400" y="800" text-anchor="middle" fill="#FFFFFF" font-family="Cairo, Tahoma, sans-serif" font-size="44" font-weight="800">آفاق الصيدلة الحديثة</text>
+    <text x="400" y="852" text-anchor="middle" fill="#9CC5E0" font-family="Cairo, Tahoma, sans-serif" font-size="24">الذكاء الاصطناعي في الدواء • أخبار الصحة • إبداعات طلابية</text>
+    <line x1="120" y1="935" x2="680" y2="935" stroke="#8ECAE6" stroke-opacity="0.22" stroke-width="1.5"/>
+    <text x="400" y="985" text-anchor="middle" fill="#E2F1FA" font-family="Cairo, Tahoma, sans-serif" font-size="21">كلية الصيدلة • عمادة شؤون الطلاب • جامعة أم القرى</text>
+    <text x="400" y="1030" text-anchor="middle" fill="#8ECAE6" font-family="Segoe UI, sans-serif" font-size="18">@pharmagazine1  •  pharmagazine1@gmail.com</text>
+  </svg>
