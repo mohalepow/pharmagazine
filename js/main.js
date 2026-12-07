@@ -54,30 +54,33 @@
   function formatDate(dateStr) {
     if (!dateStr) return '';
     try {
-      return new Date(dateStr).toLocaleDateString('ar-SA', { year: 'numeric', month: 'long', day: 'numeric' });
+      return new Date(dateStr).toLocaleDateString('ar-SA', { year: 'numeric', month: 'long' });
     } catch {
       return dateStr;
     }
   }
 
   function applySettingsToDOM(s) {
-    if (s.announcement_active && s.announcement) {
-      document.getElementById('announcementText').textContent = s.announcement;
-      document.getElementById('announcementBar').classList.remove('hidden');
+    const ann = document.getElementById('announcementText');
+    if (ann && s.announcement_active && s.announcement) {
+      ann.textContent = s.announcement;
+      ann.classList.remove('hidden');
     }
     if (s.university) {
-      document.getElementById('heroUniversity').textContent = `${s.university} • ${s.arabic_title || 'نادي الصيدلة الطلابي'}`;
+      document.getElementById('heroUniversity').textContent = `${s.university} • مكة المكرمة`;
     }
     if (s.bio) {
       document.getElementById('heroBio').textContent = s.bio;
       document.getElementById('aboutBioText').textContent = s.bio;
     }
     if (s.x_url) {
-      document.getElementById('heroXLink').href = s.x_url;
+      const topX = document.getElementById('topXLink');
+      if (topX) topX.href = s.x_url;
       document.getElementById('contactXLink').href = s.x_url;
     }
     if (s.x_handle) {
-      document.getElementById('heroXLink').textContent = s.x_handle;
+      const topX = document.getElementById('topXLink');
+      if (topX) topX.textContent = s.x_handle;
       document.getElementById('contactXHandle').textContent = s.x_handle;
     }
     if (s.email) {
@@ -135,8 +138,8 @@
     if (filtered.length === 0) {
       grid.innerHTML = `
         <div class="empty-state">
-          <h3 style="margin-bottom:0.4rem;">لا توجد إصدارات مطابقة</h3>
-          <p>جرّب البحث بكلمة أخرى أو أضف إصداراً جديداً من لوحة التحكم.</p>
+          <h3 style="margin-bottom:0.35rem;color:var(--ink-strong);">لا توجد أعداد مطابقة</h3>
+          <p>جرّب البحث بكلمة أخرى أو تصفح جميع الأعداد.</p>
         </div>
       `;
       return;
@@ -145,38 +148,27 @@
     grid.innerHTML = filtered
       .map((issue) => {
         const readerUrl = `./reader.html?id=${encodeURIComponent(issue.id)}`;
-        const pagesText = issue.page_count ? `${issue.page_count} صفحة` : issue.type === 'pdf' ? 'ملف PDF تفاعلي' : '';
+        const pagesText = issue.page_count ? `${issue.page_count} صفحة` : '';
         return `
         <article class="issue-card">
           <a href="${readerUrl}" class="issue-cover-wrap">
             <img src="${escapeHtml(issue.cover_url || './assets/logo.jpg')}" alt="${escapeHtml(issue.title)}" loading="lazy" />
-            <div class="issue-badges">
-              <span class="badge badge-navy">العدد ${escapeHtml(issue.issue_number || '-')}</span>
-              ${issue.featured ? '<span class="badge badge-featured">⭐ الإصدار المميز</span>' : ''}
-            </div>
-            <div class="issue-overlay-cta">
-              <span class="btn btn-accent" style="padding:0.55rem 1.15rem;font-size:0.88rem;">
-                📖 تصفح ككتاب حقيقي
-              </span>
-            </div>
+            <div class="book-spine-crease"></div>
           </a>
           <div class="issue-body">
             <div class="issue-meta">
-              <span>${escapeHtml(issue.category || 'إصدار دوري')}</span>
+              <span class="issue-num-tag">العدد ${escapeHtml(issue.issue_number || '-')}</span>
               <span>${formatDate(issue.publish_date)}</span>
             </div>
             <h3 class="issue-title">
               <a href="${readerUrl}">${escapeHtml(issue.title)}</a>
             </h3>
-            <p class="issue-desc">${escapeHtml(issue.description || issue.subtitle || 'تصفح هذا الإصدار التفاعلي من مجلة نادي الصيدلة الطلابي بجامعة أم القرى.')}</p>
+            <p class="issue-desc">${escapeHtml(issue.description || issue.subtitle || 'إصدار من مجلة نادي الصيدلة الطلابي بجامعة أم القرى.')}</p>
             <div class="issue-footer">
-              <div class="issue-views">
-                <span>👁️ ${formatNumber(issue.views)}</span>
-                ${pagesText ? `<span>• ${escapeHtml(pagesText)}</span>` : ''}
-              </div>
-              <a href="${readerUrl}" class="btn btn-primary" style="padding:0.48rem 1rem;font-size:0.85rem;">
-                اقرأ الآن
-              </a>
+              <span class="issue-views">
+                ${formatNumber(issue.views)} قراءة${pagesText ? ` • ${escapeHtml(pagesText)}` : ''}
+              </span>
+              <a href="${readerUrl}" class="read-link">تصفح العدد ←</a>
             </div>
           </div>
         </article>
@@ -196,11 +188,7 @@
           .order('publish_date', { ascending: false })
           .order('created_at', { ascending: false });
 
-        if (!error && data && data.length > 0) {
-          allIssues = data;
-        } else {
-          allIssues = [SAMPLE_ISSUE];
-        }
+        allIssues = !error && data && data.length > 0 ? data : [SAMPLE_ISSUE];
       } else {
         allIssues = [SAMPLE_ISSUE];
       }
@@ -216,11 +204,13 @@
         document.getElementById('featuredCoverImg').src = featured.cover_url || './assets/logo.jpg';
         document.getElementById('featuredBookTitle').textContent = featured.title;
 
-        const bookCard = document.getElementById('featuredBookCard');
         const go = () => {
           window.location.href = readerUrl;
         };
+        const bookCard = document.getElementById('featuredBookCard');
+        const hintBtn = document.getElementById('featuredOpenHint');
         bookCard.onclick = go;
+        if (hintBtn) hintBtn.onclick = go;
         bookCard.onkeydown = (e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
@@ -241,7 +231,7 @@
 
   document.getElementById('searchInput').addEventListener('input', renderIssues);
 
-  // Contact Form -> Supabase messages table
+  // Contact Form -> Supabase pharmag_messages table
   const contactForm = document.getElementById('contactForm');
   const formStatus = document.getElementById('formStatus');
   const sendMsgBtn = document.getElementById('sendMsgBtn');
@@ -252,7 +242,7 @@
     formStatus.className = 'form-status';
 
     if (!isConfigured) {
-      formStatus.textContent = 'يرجى ربط Supabase أولاً في js/config.js لتفعيل استقبال الرسائل.';
+      formStatus.textContent = 'يرجى ربط Supabase في js/config.js لتفعيل استقبال الرسائل.';
       formStatus.classList.add('error');
       return;
     }
@@ -268,18 +258,105 @@
         message: document.getElementById('msgContent').value.trim(),
       });
       if (error) throw error;
-      formStatus.textContent = 'تم إرسال رسالتك بنجاح! شكراً لتواصلك مع PHARMagazine ✨';
+      formStatus.textContent = 'تم استلام رسالتك بنجاح. شكراً لتواصلك مع هيئة التحرير.';
       formStatus.classList.add('success');
       contactForm.reset();
     } catch (err) {
-      formStatus.textContent = err.message || 'حدث خطأ أثناء الإرسال.';
+      formStatus.textContent = err.message || 'تعذر الإرسال.';
       formStatus.classList.add('error');
     } finally {
       sendMsgBtn.disabled = false;
-      sendMsgBtn.textContent = 'إرسال الرسالة';
+      sendMsgBtn.textContent = 'إرسال لهيئة التحرير';
     }
   });
 
+  function formatTweetTime(isoStr) {
+    if (!isoStr) return '';
+    try {
+      const date = new Date(isoStr);
+      const diffMs = Date.now() - date.getTime();
+      const diffMin = Math.floor(diffMs / 60000);
+      if (diffMin >= 0 && diffMin < 60) return `منذ ${Math.max(1, diffMin)} دقيقة`;
+      const diffHr = Math.floor(diffMin / 60);
+      if (diffHr >= 1 && diffHr < 24) return `منذ ${diffHr} ساعة`;
+      const diffDay = Math.floor(diffHr / 24);
+      if (diffDay >= 1 && diffDay <= 7) return `منذ ${diffDay} أيام`;
+      return date.toLocaleDateString('ar-SA', { year: 'numeric', month: 'long', day: 'numeric' });
+    } catch {
+      return '';
+    }
+  }
+
+  function renderTweetCard(tweet, isLatest) {
+    const hasMedia = Boolean(tweet.imageUrl);
+    const cardClass = isLatest
+      ? `tweet-card tweet-featured${hasMedia ? '' : ' no-media'}`
+      : 'tweet-card';
+    const safeUrl = escapeHtml(tweet.url || 'https://x.com/pharmagazine1');
+    const safeText = escapeHtml(tweet.text || '').replace(
+      /(#[\p{L}\p{N}_]+)/gu,
+      '<span style="color:var(--logo-blue);font-weight:600;">$1</span>'
+    );
+
+    const mediaHtml = hasMedia
+      ? `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="tweet-media">
+           <img src="${escapeHtml(tweet.imageUrl)}" alt="صورة مرفقة في التغريدة" loading="lazy" />
+         </a>`
+      : '';
+
+    return `
+      <article class="${cardClass}">
+        <div class="tweet-content">
+          <div class="tweet-header">
+            <div class="tweet-author">
+              <img src="./assets/logo.jpg" alt="PHARMagazine" />
+              <div>
+                <span class="tweet-author-name">PHARMagazine</span>
+                <span class="tweet-author-handle">@pharmagazine1</span>
+              </div>
+            </div>
+            ${isLatest ? '<span class="tweet-tag-latest">أحدث تغريدة</span>' : ''}
+          </div>
+          <p class="tweet-body">${safeText}</p>
+          <div class="tweet-footer">
+            <span>${formatTweetTime(tweet.createdAt)}</span>
+            <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="tweet-link">عرض على X ←</a>
+          </div>
+        </div>
+        ${mediaHtml}
+      </article>
+    `;
+  }
+
+  async function loadTweets() {
+    const container = document.getElementById('tweetsLayout');
+    if (!container) return;
+    try {
+      const res = await fetch(`./data/tweets.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error('No tweets feed');
+      const data = await res.json();
+      const tweets = Array.isArray(data.tweets) ? data.tweets.slice(0, 3) : [];
+      if (tweets.length === 0) {
+        container.innerHTML = '<div class="empty-state">لا توجد تغريدات متاحة حالياً.</div>';
+        return;
+      }
+
+      const [latest, ...previousTwo] = tweets;
+      const prevHtml =
+        previousTwo.length > 0
+          ? `<div class="tweets-subgrid">${previousTwo.map((t) => renderTweetCard(t, false)).join('')}</div>`
+          : '';
+
+      container.innerHTML = renderTweetCard(latest, true) + prevHtml;
+    } catch (err) {
+      console.error('Tweets load error:', err);
+      container.innerHTML = '<div class="empty-state">تعذر تحميل التغريدات حالياً.</div>';
+    }
+  }
+
   loadSettings();
   loadIssues();
+  loadTweets();
+  // Auto-refresh tweets every 5 minutes for visitors keeping the page open
+  setInterval(loadTweets, 5 * 60 * 1000);
 })();

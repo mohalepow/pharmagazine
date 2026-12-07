@@ -47,12 +47,12 @@
     site_name: 'PHARMagazine',
     arabic_title: 'مجلة نادي الصيدلة الطلابي',
     university: 'جامعة أم القرى • كلية الصيدلة',
-    bio: 'مجلة نادي الصيدلة الطلابي بجامعة أم القرى. هُنا نطرح آخر أخبار المجال الصحي مع مواضيع شيقة ومتنوعة لأجلكم ✨',
+    bio: 'مجلة نادي الصيدلة الطلابي بجامعة أم القرى. هُنا نطرح آخر أخبار المجال الصحي مع مواضيع شيقة ومتنوعة لأجلكم.',
     location: 'جامعة أم القرى - مكة المكرمة',
     email: 'pharmagazine1@gmail.com',
     x_handle: '@pharmagazine1',
     x_url: 'https://x.com/pharmagazine1',
-    announcement: 'ترقبوا الإصدار العاشر قريباً ✨ #PHARMagazine10',
+    announcement: 'ترقبوا الإصدار العاشر قريباً — #PHARMagazine10',
     announcement_active: true,
   };
 

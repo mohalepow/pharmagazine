@@ -3,64 +3,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PHARMagazine | مجلة نادي الصيدلة الطلابي - جامعة أم القرى</title>
-  <meta name="description" content="مجلة نادي الصيدلة الطلابي بجامعة أم القرى. تصفح الإصدارات الصيدلانية والصحية بتجربة كتاب حقيقي على جميع الأجهزة." />
+  <title>PHARMagazine | مجلة نادي الصيدلة الطلابي — جامعة أم القرى</title>
+  <meta name="description" content="مجلة نادي الصيدلة الطلابي بكلية الصيدلة في جامعة أم القرى. أخبار المجال الصحي والمقالات الصيدلانية وإصدارات المجلة." />
   <link rel="icon" type="image/jpeg" href="./assets/logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./css/styles.css" />
 </head>
 <body>
-  <!-- Top Announcement Bar -->
-  <div id="announcementBar" class="announcement-bar hidden">
-    <span class="announcement-dot"></span>
-    <span id="announcementText"></span>
+  <!-- Top Editorial Utility Bar -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-right">
+        <span id="heroUniversity">جامعة أم القرى • كلية الصيدلة • مكة المكرمة</span>
+        <span class="utility-sep utility-hide-mobile">|</span>
+        <span id="announcementText" class="utility-announcement hidden"></span>
+      </div>
+      <div class="utility-hide-mobile en-sans" style="font-size:0.78rem;">
+        <a id="topXLink" href="https://x.com/pharmagazine1" target="_blank" rel="noopener noreferrer">@pharmagazine1</a>
+      </div>
+    </div>
   </div>
 
-  <!-- Navbar -->
+  <!-- Editorial Masthead Navbar -->
   <header class="navbar">
     <div class="container navbar-inner">
       <a href="./index.html" class="brand">
         <img src="./assets/logo.jpg" alt="شعار PHARMagazine" class="brand-logo" />
         <div class="brand-text">
           <span class="brand-name">PHARMagazine</span>
-          <span class="brand-sub" id="navSubtitle">مجلة نادي الصيدلة الطلابي • جامعة أم القرى</span>
+          <span class="brand-sub" id="navSubtitle">مجلة نادي الصيدلة الطلابي — جامعة أم القرى</span>
         </div>
       </a>
 
       <nav aria-label="التنقل الرئيسي">
         <ul class="nav-links">
           <li><a href="#home" class="active">الرئيسية</a></li>
-          <li><a href="#issues">مكتبة الإصدارات</a></li>
+          <li><a href="#issues">أرشيف الإصدارات</a></li>
+          <li><a href="#tweets">آخر التغريدات</a></li>
           <li><a href="#about">عن المجلة</a></li>
-          <li><a href="#contact">تواصل معنا</a></li>
+          <li><a href="#contact">شاركنا وتواصل</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
         <button id="themeToggle" class="icon-btn" title="تبديل المظهر" aria-label="تبديل المظهر الفاتح والداكن">
-          <svg id="sunIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+          <svg id="sunIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:none">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
-          <svg id="moonIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg id="moonIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
 
-        <a href="./admin.html" class="btn btn-outline nav-admin-link">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="7" height="7"></rect>
-            <rect x="14" y="3" width="7" height="7"></rect>
-            <rect x="14" y="14" width="7" height="7"></rect>
-            <rect x="3" y="14" width="7" height="7"></rect>
-          </svg>
-          <span class="nav-admin-text">لوحة التحكم</span>
+        <a href="./admin.html" class="btn btn-outline nav-admin-link" style="padding:0.48rem 0.95rem;font-size:0.84rem;">
+          لوحة التحرير
         </a>
 
         <button id="mobileMenuBtn" class="icon-btn mobile-menu-btn" aria-label="فتح القائمة">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -76,113 +79,100 @@
     <aside class="mobile-drawer-panel">
       <div style="display:flex;align-items:center;justify-content:space-between;">
         <div class="brand">
-          <img src="./assets/logo.jpg" alt="PHARMagazine" class="brand-logo" style="width:40px;height:40px;" />
-          <span class="brand-name" style="font-size:1.05rem;">PHARMagazine</span>
+          <img src="./assets/logo.jpg" alt="PHARMagazine" class="brand-logo" style="width:36px;height:36px;" />
+          <span class="brand-name" style="font-size:1rem;">PHARMagazine</span>
         </div>
-        <button id="closeDrawerBtn" class="icon-btn" aria-label="إغلاق القائمة">✕</button>
+        <button id="closeDrawerBtn" class="icon-btn" aria-label="إغلاق القائمة">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
       </div>
       <ul class="mobile-nav-list">
         <li><a href="#home" class="drawer-link">الرئيسية</a></li>
-        <li><a href="#issues" class="drawer-link">مكتبة الإصدارات</a></li>
+        <li><a href="#issues" class="drawer-link">أرشيف الإصدارات</a></li>
+        <li><a href="#tweets" class="drawer-link">آخر التغريدات</a></li>
         <li><a href="#about" class="drawer-link">عن المجلة</a></li>
-        <li><a href="#contact" class="drawer-link">تواصل معنا</a></li>
-        <li><a href="./admin.html" class="drawer-link">لوحة التحكم</a></li>
+        <li><a href="#contact" class="drawer-link">شاركنا وتواصل</a></li>
+        <li><a href="./admin.html" class="drawer-link">لوحة التحرير</a></li>
       </ul>
-      <div style="margin-top:auto;text-align:center;">
-        <span class="credit-badge" style="background:var(--navy-900);color:#fff;">
-          <span class="dot"></span>
+      <div style="margin-top:auto;padding-top:1rem;border-top:1px solid var(--rule);text-align:center;">
+        <span class="en-sans" style="font-size:0.74rem;font-weight:700;letter-spacing:0.1em;color:var(--muted);">
           MADE BY @dr0ghost
         </span>
       </div>
     </aside>
   </div>
 
-  <!-- Hero Section -->
+  <!-- Editorial Hero Spread -->
   <section id="home" class="hero">
-    <div class="hero-banner-bg"></div>
     <div class="container hero-grid">
       <div>
-        <div class="hero-pill">
-          <span>✨</span>
-          <span id="heroUniversity">جامعة أم القرى • كلية الصيدلة • نادي الصيدلة الطلابي</span>
-        </div>
+        <div class="hero-eyebrow">مجلة طلابية دورية • منذ عام 2015</div>
         <h1 class="hero-title">
-          تصفح مجلة <span class="highlight en-font">PHARMagazine</span> ككتاب حقيقي بين يديك
+          المنصة الرقمية لمجلة نادي الصيدلة الطلابي بجامعة أم القرى
         </h1>
         <p class="hero-desc" id="heroBio">
-          مجلة نادي الصيدلة الطلابي بجامعة أم القرى. هُنا نطرح آخر أخبار المجال الصحي مع مواضيع شيقة ومتنوعة لأجلكم ✨
+          مجلة نادي الصيدلة الطلابي بجامعة أم القرى. هُنا نطرح آخر أخبار المجال الصحي مع مواضيع شيقة ومتنوعة لأجلكم.
         </p>
 
         <div class="hero-cta">
-          <a id="featuredReadBtn" href="#issues" class="btn btn-accent">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <a id="featuredReadBtn" href="#issues" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
               <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
             </svg>
-            <span>اقرأ أحدث إصدار الآن</span>
+            <span>افتح أحدث عدد للقراءة</span>
           </a>
-          <a href="#issues" class="btn btn-glass">
-            <span>تصفح جميع الإصدارات</span>
-          </a>
-          <a id="heroXLink" href="https://x.com/pharmagazine1" target="_blank" rel="noopener noreferrer" class="btn btn-glass en-font">
-            <span>@pharmagazine1</span>
-          </a>
+          <a href="#issues" class="btn btn-text">تصفح الأرشيف الكامل</a>
         </div>
 
-        <div class="hero-stats">
-          <div class="stat-item">
+        <div class="hero-meta-row">
+          <div class="meta-stat">
             <strong id="statIssues">1</strong>
             <span>إصدار منشور</span>
           </div>
-          <div class="stat-item">
+          <div class="meta-stat">
             <strong id="statViews">1.2K</strong>
-            <span>قراءة تفاعلية</span>
+            <span>قراءة</span>
           </div>
-          <div class="stat-item">
+          <div class="meta-stat">
             <strong>2015</strong>
-            <span>سنة الانطلاقة</span>
+            <span>سنة التأسيس</span>
           </div>
         </div>
       </div>
 
-      <!-- 3D Featured Magazine Cover -->
+      <!-- Print Edition Showcase -->
       <div class="hero-showcase">
-        <div id="featuredBookCard" class="book-3d-wrapper" role="button" tabindex="0" aria-label="فتح أحدث إصدار">
-          <div class="book-3d-pages"></div>
-          <div class="book-3d-cover">
-            <img id="featuredCoverImg" src="./sample-issue/page-01.svg" alt="غلاف أحدث إصدار من PHARMagazine" />
-            <div class="book-3d-spine"></div>
-            <div class="book-badge-float">
-              <div>
-                <span id="featuredBookTitle">الإصدار التاسع</span>
-                <div style="font-size:0.74rem;color:#b8d7eb;">اضغط لفتح وتقليب الصفحات</div>
-              </div>
-              <small>📖 3D</small>
-            </div>
-          </div>
+        <div id="featuredBookCard" class="book-frame" role="button" tabindex="0" aria-label="فتح أحدث إصدار">
+          <img id="featuredCoverImg" src="./sample-issue/page-01.svg" alt="غلاف أحدث إصدار من PHARMagazine" />
+          <div class="book-spine-crease"></div>
+        </div>
+        <div class="book-caption">
+          <strong id="featuredBookTitle">الإصدار التاسع</strong>
+          <span id="featuredOpenHint" style="cursor:pointer;">تصفح العدد ←</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Issues Library Section -->
+  <!-- Issues Archive Section -->
   <section id="issues" class="section">
     <div class="container">
-      <div class="section-header">
+      <div class="section-head">
         <div>
-          <div class="section-kicker">📚 المكتبة الرقمية التفاعلية</div>
-          <h2 class="section-title">إصدارات مجلة PHARMagazine</h2>
-          <p class="section-subtitle">اختر أي إصدار للاستمتاع بتجربة تقليب صفحات واقعية مع التكبير والفهرس على الجوال والكمبيوتر.</p>
+          <div class="section-label">الأرشيف الرقمي</div>
+          <h2 class="section-title">إصدارات PHARMagazine</h2>
         </div>
+        <p class="section-desc">جميع الأعداد المنشورة متاحة للتصفح التفاعلي المباشر من اليمين إلى اليسار على مختلف الأجهزة.</p>
       </div>
 
       <div class="toolbar">
         <div class="search-box">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <input id="searchInput" type="search" placeholder="ابحث بعنوان الإصدار أو الرقم أو الموضوع..." />
+          <input id="searchInput" type="search" placeholder="ابحث في الأعداد بالعنوان أو الرقم..." />
         </div>
         <div id="categoryPills" class="filter-pills">
           <button class="pill-btn active" data-category="all">الكل</button>
@@ -190,7 +180,29 @@
       </div>
 
       <div id="issuesGrid" class="issues-grid">
-        <div class="empty-state">جاري تحميل الإصدارات...</div>
+        <div class="empty-state">جاري تحميل الأعداد...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Tweets Section -->
+  <section id="tweets" class="section tweets-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-label">تحديث تلقائي • منصة X</div>
+          <h2 class="section-title">آخر تغريدات المجلة</h2>
+        </div>
+        <a href="https://x.com/pharmagazine1" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding:0.5rem 1rem;font-size:0.84rem;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          <span class="en-sans">@pharmagazine1</span>
+        </a>
+      </div>
+
+      <div id="tweetsLayout" class="tweets-layout">
+        <div class="empty-state">جاري تحميل آخر التغريدات...</div>
       </div>
     </div>
   </section>
@@ -198,40 +210,44 @@
   <!-- About Section -->
   <section id="about" class="section about-section">
     <div class="container about-grid">
-      <div class="about-visual">
-        <img src="./assets/banner.jpg" alt="بانر مجلة PHARMagazine" class="banner-img" />
-        <div class="about-card-strip">
+      <div class="about-media">
+        <img src="./assets/banner.jpg" alt="الهوية الرسمية لمجلة PHARMagazine" class="banner-img" />
+        <div class="about-media-caption">
           <img src="./assets/logo.jpg" alt="شعار PHARMagazine" />
           <div>
-            <strong class="en-font" style="font-size:1.15rem;display:block;">PHARMagazine</strong>
-            <span style="font-size:0.86rem;color:#b7d9ef;">نادي الصيدلة الطلابي • جامعة أم القرى — مكة المكرمة</span>
+            <strong class="en-sans" style="font-size:1rem;display:block;color:var(--ink-strong);">PHARMagazine</strong>
+            <span style="font-size:0.82rem;color:var(--muted);">نادي الصيدلة الطلابي • كلية الصيدلة — جامعة أم القرى</span>
           </div>
         </div>
       </div>
 
       <div>
-        <div class="section-kicker">💊 من نحن</div>
-        <h2 class="section-title">صوت طلاب الصيدلة بجامعة أم القرى منذ 2015</h2>
-        <p class="section-subtitle" id="aboutBioText" style="margin-top:0.8rem;">
-          مجلة نادي الصيدلة الطلابي بجامعة أم القرى. هُنا نطرح آخر أخبار المجال الصحي مع مواضيع شيقة ومتنوعة لأجلكم ✨
+        <div class="section-label">عن المجلة</div>
+        <h2 class="section-title">إصدار طلابي يجمع الدقة العلمية بجمال التحرير</h2>
+        <p class="section-desc" id="aboutBioText" style="margin-top:0.85rem;max-width:58ch;">
+          مجلة نادي الصيدلة الطلابي بجامعة أم القرى. هُنا نطرح آخر أخبار المجال الصحي مع مواضيع شيقة ومتنوعة لأجلكم.
         </p>
 
-        <div class="features-list">
-          <div class="feature-box">
-            <strong>📖 تجربة كتاب واقعية</strong>
-            <p>تقليب ثلاثي الأبعاد للصفحات مع دعم كامل للغة العربية من اليمين لليسار.</p>
+        <div class="editorial-pillars">
+          <div class="pillar-item">
+            <span class="pillar-num">01</span>
+            <strong>المستجدات الصحية والدوائية</strong>
+            <p>تغطية مبسطة وموثوقة لأحدث الأبحاث والتطورات في علم الصيدلة والرعاية السريرية.</p>
           </div>
-          <div class="feature-box">
-            <strong>📱 متوافقة مع كل الأجهزة</strong>
-            <p>تصفح سلس ومريح على الجوالات والأجهزة اللوحية وشاشات الكمبيوتر.</p>
+          <div class="pillar-item">
+            <span class="pillar-num">02</span>
+            <strong>التوعية المجتمعية</strong>
+            <p>مقالات إرشادية تصحح المفاهيم الدوائية الشائعة وتدعم الاستخدام الآمن للدواء.</p>
           </div>
-          <div class="feature-box">
-            <strong>🧪 محتوى صيدلاني موثوق</strong>
-            <p>مقالات علمية وتوعوية يكتبها ويراجعها طلاب وطالبات كلية الصيدلة.</p>
+          <div class="pillar-item">
+            <span class="pillar-num">03</span>
+            <strong>منجزات طلبة الكلية</strong>
+            <p>توثيق الحملات التطوعية والمبادرات الطلابية لنادي الصيدلة داخل جامعة أم القرى ومكة المكرمة.</p>
           </div>
-          <div class="feature-box">
-            <strong>⚡ نشر سحابي عبر Supabase</strong>
-            <p>ارفع ملفات PDF من لوحة التحكم لتظهر فوراً لجميع القرّاء حول العالم.</p>
+          <div class="pillar-item">
+            <span class="pillar-num">04</span>
+            <strong>مساحة للكتّاب والمصممين</strong>
+            <p>بيئة تحريرية تصقل مهارات الطلبة في الكتابة العلمية، التدقيق، والإخراج الفني.</p>
           </div>
         </div>
       </div>
@@ -241,89 +257,66 @@
   <!-- Contact Section -->
   <section id="contact" class="section">
     <div class="container">
-      <div class="section-header">
+      <div class="section-head">
         <div>
-          <div class="section-kicker">✉️ تواصل وشاركنا إبداعك</div>
-          <h2 class="section-title">نرحب بمقالاتكم ومقترحاتكم</h2>
+          <div class="section-label">هيئة التحرير</div>
+          <h2 class="section-title">تواصل معنا أو شاركنا مقالك</h2>
         </div>
       </div>
 
       <div class="contact-grid">
-        <div class="contact-card">
-          <h3 style="font-size:1.25rem;font-weight:800;">قنوات التواصل الرسمية</h3>
-          <p style="color:var(--text-muted);font-size:0.92rem;margin-top:0.35rem;">
-            تابع آخر إصداراتنا وأخبار نادي الصيدلة الطلابي عبر منصاتنا الرسمية:
+        <div class="contact-panel">
+          <h3 style="font-size:1.1rem;font-weight:700;color:var(--ink-strong);">بيانات التواصل الرسمية</h3>
+          <p style="color:var(--muted);font-size:0.88rem;margin-top:0.3rem;">
+            نسعد باستقبال مساهماتكم العلمية ومقترحاتكم للأعداد القادمة عبر القنوات الرسمية للمجلة.
           </p>
 
           <div class="contact-list">
             <a id="contactXLink" href="https://x.com/pharmagazine1" target="_blank" rel="noopener noreferrer" class="contact-item">
-              <div class="contact-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                </svg>
-              </div>
-              <div>
-                <strong style="display:block;">منصة X (تويتر)</strong>
-                <span class="en-font" id="contactXHandle" style="color:var(--text-muted);font-size:0.9rem;">@pharmagazine1</span>
-              </div>
+              <span class="contact-item-label">منصة X</span>
+              <span class="contact-item-val en-sans" id="contactXHandle">@pharmagazine1</span>
             </a>
 
             <a id="contactEmailLink" href="mailto:pharmagazine1@gmail.com" class="contact-item">
-              <div class="contact-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                  <polyline points="22,6 12,13 2,6"></polyline>
-                </svg>
-              </div>
-              <div>
-                <strong style="display:block;">البريد الإلكتروني</strong>
-                <span class="en-font" id="contactEmailText" style="color:var(--text-muted);font-size:0.9rem;">pharmagazine1@gmail.com</span>
-              </div>
+              <span class="contact-item-label">البريد الإلكتروني</span>
+              <span class="contact-item-val en-sans" id="contactEmailText">pharmagazine1@gmail.com</span>
             </a>
 
             <div class="contact-item">
-              <div class="contact-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-              </div>
-              <div>
-                <strong style="display:block;">الموقع</strong>
-                <span id="contactLocation" style="color:var(--text-muted);font-size:0.9rem;">جامعة أم القرى - مكة المكرمة</span>
-              </div>
+              <span class="contact-item-label">المقر</span>
+              <span style="font-weight:600;font-size:0.9rem;" id="contactLocation">جامعة أم القرى - مكة المكرمة</span>
             </div>
           </div>
         </div>
 
-        <div class="form-card">
-          <h3 style="font-size:1.25rem;font-weight:800;margin-bottom:1.1rem;">أرسل رسالة أو اقتراح مقال</h3>
+        <div class="form-panel">
+          <h3 style="font-size:1.1rem;font-weight:700;color:var(--ink-strong);margin-bottom:1.1rem;">نموذج المراسلة والمشاركات</h3>
           <form id="contactForm">
             <div class="form-grid">
               <div class="form-group">
                 <label for="msgName">الاسم الكامل *</label>
-                <input id="msgName" name="name" type="text" required placeholder="مثال: د. سارة الحربي" />
+                <input id="msgName" name="name" type="text" required placeholder="الاسم الثلاثي" />
               </div>
               <div class="form-group">
                 <label for="msgEmail">البريد الإلكتروني</label>
                 <input id="msgEmail" name="email" type="email" placeholder="name@example.com" />
               </div>
               <div class="form-group full">
-                <label for="msgType">نوع التواصل</label>
+                <label for="msgType">الموضوع</label>
                 <select id="msgType" name="type">
                   <option value="مشاركة مقال علمي">مشاركة مقال علمي</option>
-                  <option value="الانضمام لفريق المجلة">الانضمام لفريق المجلة</option>
-                  <option value="اقتراح موضوع للعدد القادم">اقتراح موضوع للعدد القادم</option>
+                  <option value="الانضمام لهيئة التحرير">الانضمام لهيئة التحرير</option>
+                  <option value="اقتراح للعدد القادم">اقتراح للعدد القادم</option>
                   <option value="استفسار عام">استفسار عام</option>
                 </select>
               </div>
               <div class="form-group full">
                 <label for="msgContent">الرسالة *</label>
-                <textarea id="msgContent" name="message" rows="4" required placeholder="اكتب رسالتك أو ملخص المقال هنا..."></textarea>
+                <textarea id="msgContent" name="message" rows="4" required placeholder="اكتب رسالتك أو ملخص مقالك هنا..."></textarea>
               </div>
             </div>
-            <div style="margin-top:1.1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.8rem;">
-              <button type="submit" class="btn btn-primary" id="sendMsgBtn">إرسال الرسالة</button>
+            <div style="margin-top:1.15rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.8rem;">
+              <button type="submit" class="btn btn-primary" id="sendMsgBtn">إرسال لهيئة التحرير</button>
               <div id="formStatus" class="form-status"></div>
             </div>
           </form>
@@ -340,25 +333,22 @@
           <img src="./assets/logo.jpg" alt="PHARMagazine" class="brand-logo" />
           <div class="brand-text">
             <span class="brand-name" style="color:#fff;">PHARMagazine</span>
-            <span class="brand-sub" style="color:#9eb9d4;">مجلة نادي الصيدلة الطلابي • جامعة أم القرى</span>
+            <span class="brand-sub" style="color:#9eb3c8;">مجلة نادي الصيدلة الطلابي — جامعة أم القرى</span>
           </div>
         </div>
 
         <div class="footer-links">
           <a href="#home">الرئيسية</a>
-          <a href="#issues">الإصدارات</a>
+          <a href="#issues">الأرشيف</a>
           <a href="#about">عن المجلة</a>
           <a href="#contact">تواصل معنا</a>
-          <a href="./admin.html">لوحة التحكم</a>
+          <a href="./admin.html">لوحة التحرير</a>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <div>© <span id="currentYear">2026</span> PHARMagazine — نادي الصيدلة الطلابي بجامعة أم القرى. جميع الحقوق محفوظة.</div>
-        <div class="credit-badge">
-          <span class="dot"></span>
-          <span>MADE BY @dr0ghost</span>
-        </div>
+        <div>© <span id="currentYear">2026</span> PHARMagazine — نادي الصيدلة الطلابي بجامعة أم القرى.</div>
+        <div class="credit-colophon">MADE BY @dr0ghost</div>
       </div>
     </div>
   </footer>

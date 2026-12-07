@@ -10,10 +10,14 @@
   let pdfDoc = null;
   let totalRealPages = 0;
   let isRtl = true;
+  let useRtlReversed = false; // Reversed array ONLY on desktop 2-page RTL spreads; natural order on mobile so Next/Prev animations are always forward/backward!
   let hasPaddingPage = false;
   let totalBookSlots = 0;
   let currentZoom = 1;
+  let baseBookWidth = 360;
+  let baseBookHeight = 510;
   let soundEnabled = true;
+  let isPseudoFullscreen = false;
   let aspectRatio = 800 / 1130;
   let renderedPdfPages = new Set();
   let pageSlotElements = [];
@@ -28,13 +32,13 @@
       if (!audioCtx) audioCtx = new Ctx();
       if (audioCtx.state === 'suspended') audioCtx.resume();
 
-      const duration = 0.14;
+      const duration = 0.13;
       const bufferSize = Math.floor(audioCtx.sampleRate * duration);
       const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
       const data = buffer.getChannelData(0);
       for (let i = 0; i < bufferSize; i++) {
         const env = Math.sin((i / bufferSize) * Math.PI);
-        data[i] = (Math.random() * 2 - 1) * env * 0.14;
+        data[i] = (Math.random() * 2 - 1) * env * 0.12;
       }
 
       const noise = audioCtx.createBufferSource();
@@ -47,7 +51,7 @@
       filter.Q.value = 1.1;
 
       const gain = audioCtx.createGain();
-      gain.gain.setValueAtTime(0.32, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.28, audioCtx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
 
       noise.connect(filter);
@@ -63,21 +67,20 @@
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
   }
 
   function getIssueId() {
-    const params = new URLSearchParams(window.location.search);
-    return params.get('id');
+    return new URLSearchParams(window.location.search).get('id');
   }
 
   function realPageToSlot(realPage) {
     const clamped = Math.max(1, Math.min(totalRealPages, realPage));
-    return isRtl ? totalBookSlots - clamped : clamped - 1;
+    return useRtlReversed ? totalBookSlots - clamped : clamped - 1;
   }
 
   function slotToRealPage(slotIdx) {
-    const page = isRtl ? totalBookSlots - slotIdx : slotIdx + 1;
+    const page = useRtlReversed ? totalBookSlots - slotIdx : slotIdx + 1;
     return Math.max(1, Math.min(totalRealPages, page));
   }
 
@@ -93,7 +96,7 @@
     try {
       const page = await pdfDoc.getPage(realPageNum);
       const baseViewport = page.getViewport({ scale: 1 });
-      const targetWidth = window.innerWidth < 768 ? 900 : 1200;
+      const targetWidth = window.innerWidth < 768 ? 1000 : 1250;
       const scale = Math.min(2.2, Math.max(1.2, targetWidth / baseViewport.width));
       const viewport = page.getViewport({ scale });
 
@@ -126,8 +129,11 @@
   function computeBookDimensions() {
     const stage = document.getElementById('readerStage');
     const isMobile = window.innerWidth < 768;
-    const availW = Math.max(260, stage.clientWidth - (isMobile ? 20 : 128));
-    const availH = Math.max(340, stage.clientHeight - (isMobile ? 24 : 36));
+    const isFs = document.getElementById('readerShell').classList.contains('is-fullscreen');
+    const padX = isMobile ? (isFs ? 12 : 18) : isFs ? 40 : 124;
+    const padY = isMobile ? (isFs ? 74 : 20) : isFs ? 76 : 32;
+    const availW = Math.max(240, stage.clientWidth - padX);
+    const availH = Math.max(320, stage.clientHeight - padY);
 
     let pageH = availH;
     let pageW = pageH * aspectRatio;
@@ -148,6 +154,7 @@
     if (!pageFlip) return;
     const realPage = slotToRealPage(pageFlip.getCurrentPageIndex());
     document.getElementById('pageIndicator').textContent = `صفحة ${realPage} من ${totalRealPages}`;
+    document.getElementById('fsPageIndicator').textContent = `${realPage} / ${totalRealPages}`;
     document.getElementById('pageSlider').value = String(realPage);
     document.querySelectorAll('.thumb-item').forEach((item) => {
       item.classList.toggle('active', Number(item.dataset.page) === realPage);
@@ -196,14 +203,42 @@
 
   function nextPage() {
     if (!pageFlip) return;
-    if (isRtl) pageFlip.flipPrev('top');
+    // On mobile (useRtlReversed=false): flipNext() plays forward page-peel animation!
+    // On desktop RTL spread (useRtlReversed=true): flipPrev() turns left page right to next spread!
+    if (useRtlReversed) pageFlip.flipPrev('top');
     else pageFlip.flipNext('top');
   }
 
   function prevPage() {
     if (!pageFlip) return;
-    if (isRtl) pageFlip.flipNext('top');
+    if (useRtlReversed) pageFlip.flipNext('top');
     else pageFlip.flipPrev('top');
+  }
+
+  function applyZoom(z) {
+    currentZoom = Math.max(1, Math.min(2.4, Number(z.toFixed(2))));
+    const stage = document.getElementById('readerStage');
+    const spacer = document.getElementById('zoomSpacer');
+    const container = document.getElementById('zoomContainer');
+
+    if (currentZoom > 1.01) {
+      stage.classList.add('is-zoomed');
+      spacer.style.width = `${Math.round(baseBookWidth * currentZoom)}px`;
+      spacer.style.height = `${Math.round(baseBookHeight * currentZoom)}px`;
+      container.style.width = `${baseBookWidth}px`;
+      container.style.height = `${baseBookHeight}px`;
+      container.style.transform = `scale(${currentZoom})`;
+    } else {
+      currentZoom = 1;
+      stage.classList.remove('is-zoomed');
+      spacer.style.width = '';
+      spacer.style.height = '';
+      container.style.width = '';
+      container.style.height = '';
+      container.style.transform = 'scale(1)';
+    }
+
+    document.getElementById('zoomResetBtn').textContent = `${Math.round(currentZoom * 100)}%`;
   }
 
   function initFlipbookInstance(startRealPage = 1) {
@@ -213,6 +248,8 @@
       } catch {}
       pageFlip = null;
     }
+
+    applyZoom(1);
 
     const zoomContainer = document.getElementById('zoomContainer');
     let flipbookEl = document.getElementById('flipbook');
@@ -225,11 +262,21 @@
       flipbookEl.innerHTML = '';
     }
 
+    const { width, height, isMobile } = computeBookDimensions();
+    baseBookWidth = isMobile ? width : width * 2;
+    baseBookHeight = height;
+
+    // Key fix for Issue 1:
+    // Mobile single-page portrait uses natural order so "التالي" ALWAYS plays forward peel animation
+    // and "السابق" ALWAYS plays backward return animation.
+    // Desktop 2-page spread uses authentic RTL book order (P2 right, P3 left).
+    useRtlReversed = isRtl && !isMobile;
+
     pageSlotElements = [];
     renderedPdfPages.clear();
     const pagesArr = Array.isArray(issue.pages) ? issue.pages : [];
 
-    hasPaddingPage = isRtl && totalRealPages % 2 === 1;
+    hasPaddingPage = useRtlReversed && totalRealPages % 2 === 1;
     totalBookSlots = totalRealPages + (hasPaddingPage ? 1 : 0);
 
     for (let slot = 0; slot < totalBookSlots; slot++) {
@@ -244,17 +291,17 @@
       inner.className = 'page-sheet-inner';
 
       if (hasPaddingPage && slot === 0) {
-        inner.style.background = '#0B1F3A';
+        inner.style.background = '#0F223D';
         inner.innerHTML = `<div style="color:#8ECAE6;font-weight:700;font-size:0.9rem;opacity:0.7;">PHARMagazine</div>`;
       } else {
-        const realPage = isRtl ? totalBookSlots - slot : slot + 1;
+        const realPage = useRtlReversed ? totalBookSlots - slot : slot + 1;
         if (issue.type === 'images') {
           const img = document.createElement('img');
           img.src = pagesArr[realPage - 1];
           img.alt = `صفحة ${realPage}`;
           inner.appendChild(img);
         } else {
-          inner.innerHTML = `<div class="page-loading-placeholder"><div class="spinner" style="width:28px;height:28px;border-width:2.5px;"></div><span>صفحة ${realPage}</span></div>`;
+          inner.innerHTML = `<div class="page-loading-placeholder"><div class="spinner" style="width:26px;height:26px;border-width:2px;border-color:rgba(15,34,61,0.16);border-top-color:#0f223d;"></div><span>صفحة ${realPage}</span></div>`;
         }
       }
 
@@ -266,21 +313,20 @@
       pageSlotElements.push(pageDiv);
     }
 
-    const { width, height, isMobile } = computeBookDimensions();
     pageFlip = new window.St.PageFlip(flipbookEl, {
       width,
       height,
       size: 'fixed',
-      minWidth: 240,
+      minWidth: 220,
       maxWidth: 1200,
-      minHeight: 320,
+      minHeight: 300,
       maxHeight: 1600,
-      maxShadowOpacity: 0.48,
+      maxShadowOpacity: 0.44,
       showCover: true,
       mobileScrollSupport: false,
       usePortrait: isMobile,
       startPage: realPageToSlot(startRealPage),
-      flippingTime: 780,
+      flippingTime: 720,
       drawShadow: true,
       useMouseEvents: true,
       swipeDistance: 28,
@@ -302,14 +348,46 @@
     setTimeout(() => {
       const hint = document.getElementById('flipHint');
       if (hint) hint.classList.add('fade');
-    }, 5200);
+    }, 4500);
   }
 
-  function applyZoom(z) {
-    currentZoom = Math.max(0.75, Math.min(2.2, Number(z.toFixed(2))));
-    document.getElementById('zoomContainer').style.transform = `scale(${currentZoom})`;
-    document.getElementById('zoomResetBtn').textContent = `${Math.round(currentZoom * 100)}%`;
+  // Fullscreen toggle (works on iOS Safari, Android Chrome, and Desktop!)
+  function setFullscreenState(enable) {
+    const shell = document.getElementById('readerShell');
+    const currentReal = pageFlip ? slotToRealPage(pageFlip.getCurrentPageIndex()) : 1;
+
+    isPseudoFullscreen = enable;
+    shell.classList.toggle('is-fullscreen', enable);
+
+    if (enable) {
+      const reqFs = shell.requestFullscreen || shell.webkitRequestFullscreen;
+      if (reqFs && !document.fullscreenElement && !document.webkitFullscreenElement) {
+        try {
+          const p = reqFs.call(shell);
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        } catch {}
+      }
+    } else {
+      const exitFs = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exitFs && (document.fullscreenElement || document.webkitFullscreenElement)) {
+        try {
+          const p = exitFs.call(document);
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        } catch {}
+      }
+    }
+
+    // Recalculate book size after bars hide/show so the page fills the full mobile screen!
+    setTimeout(() => {
+      if (issue) initFlipbookInstance(currentReal);
+    }, 120);
   }
+
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement && isPseudoFullscreen) {
+      setFullscreenState(false);
+    }
+  });
 
   function toggleThumbs(force) {
     const drawer = document.getElementById('thumbsDrawer');
@@ -318,15 +396,57 @@
     drawer.setAttribute('aria-hidden', String(!willOpen));
   }
 
+  // Two-finger pinch-to-zoom on mobile
+  const stageEl = document.getElementById('readerStage');
+  let pinchStartDist = 0;
+  let pinchStartZoom = 1;
+
+  stageEl.addEventListener(
+    'touchstart',
+    (e) => {
+      if (e.touches.length === 2) {
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        pinchStartDist = Math.hypot(dx, dy);
+        pinchStartZoom = currentZoom;
+      }
+    },
+    { passive: true }
+  );
+
+  stageEl.addEventListener(
+    'touchmove',
+    (e) => {
+      if (e.touches.length === 2 && pinchStartDist > 0) {
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        const dist = Math.hypot(dx, dy);
+        const nextZoom = pinchStartZoom * (dist / pinchStartDist);
+        applyZoom(nextZoom);
+      }
+    },
+    { passive: true }
+  );
+
+  stageEl.addEventListener('touchend', () => {
+    pinchStartDist = 0;
+  });
+
+  // Wire controls
   document.getElementById('nextPageBtn').addEventListener('click', nextPage);
   document.getElementById('prevPageBtn').addEventListener('click', prevPage);
   document.getElementById('nextArrow').addEventListener('click', nextPage);
   document.getElementById('prevArrow').addEventListener('click', prevPage);
+  document.getElementById('fsNextBtn').addEventListener('click', nextPage);
+  document.getElementById('fsPrevBtn').addEventListener('click', prevPage);
+  document.getElementById('fsExitBtn').addEventListener('click', () => setFullscreenState(false));
+  document.getElementById('fullscreenBtn').addEventListener('click', () => setFullscreenState(!isPseudoFullscreen));
+
   document.getElementById('firstPageBtn').addEventListener('click', () => goToRealPage(1));
   document.getElementById('lastPageBtn').addEventListener('click', () => goToRealPage(totalRealPages));
   document.getElementById('pageSlider').addEventListener('input', (e) => goToRealPage(Number(e.target.value)));
-  document.getElementById('zoomInBtn').addEventListener('click', () => applyZoom(currentZoom + 0.2));
-  document.getElementById('zoomOutBtn').addEventListener('click', () => applyZoom(currentZoom - 0.2));
+  document.getElementById('zoomInBtn').addEventListener('click', () => applyZoom(currentZoom + 0.25));
+  document.getElementById('zoomOutBtn').addEventListener('click', () => applyZoom(currentZoom - 0.25));
   document.getElementById('zoomResetBtn').addEventListener('click', () => applyZoom(1));
   document.getElementById('thumbsToggleBtn').addEventListener('click', () => toggleThumbs());
   document.getElementById('closeThumbsBtn').addEventListener('click', () => toggleThumbs(false));
@@ -334,7 +454,8 @@
   document.getElementById('soundToggleBtn').addEventListener('click', function () {
     soundEnabled = !soundEnabled;
     this.classList.toggle('active', soundEnabled);
-    document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+    document.getElementById('soundOnIcon').style.display = soundEnabled ? 'block' : 'none';
+    document.getElementById('soundOffIcon').style.display = soundEnabled ? 'none' : 'block';
     showToast(soundEnabled ? 'تم تفعيل صوت تقليب الصفحات' : 'تم كتم الصوت');
   });
 
@@ -344,25 +465,27 @@
         await navigator.share({ title: issue ? issue.title : 'PHARMagazine', url: window.location.href });
       } else {
         await navigator.clipboard.writeText(window.location.href);
-        showToast('تم نسخ رابط الإصدار بنجاح! 🔗');
+        showToast('تم نسخ رابط العدد');
       }
     } catch {
       showToast('تم نسخ الرابط');
     }
   });
 
-  document.getElementById('fullscreenBtn').addEventListener('click', () => {
-    const shell = document.getElementById('readerShell');
-    if (!document.fullscreenElement) shell.requestFullscreen?.().catch(() => {});
-    else document.exitFullscreen?.().catch(() => {});
-  });
-
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') isRtl ? nextPage() : prevPage();
-    else if (e.key === 'ArrowRight') isRtl ? prevPage() : nextPage();
-    else if (e.key === '+' || e.key === '=') applyZoom(currentZoom + 0.15);
-    else if (e.key === '-') applyZoom(currentZoom - 0.15);
-    else if (e.key === '0') applyZoom(1);
+    if (e.key === 'Escape' && isPseudoFullscreen) {
+      setFullscreenState(false);
+    } else if (e.key === 'ArrowLeft') {
+      isRtl ? nextPage() : prevPage();
+    } else if (e.key === 'ArrowRight') {
+      isRtl ? prevPage() : nextPage();
+    } else if (e.key === '+' || e.key === '=') {
+      applyZoom(currentZoom + 0.2);
+    } else if (e.key === '-') {
+      applyZoom(currentZoom - 0.2);
+    } else if (e.key === '0') {
+      applyZoom(1);
+    }
   });
 
   let resizeTimer = null;
@@ -398,7 +521,7 @@
         }
       } else {
         const { data, error } = await client.from('pharmag_issues').select('*').eq('id', id).maybeSingle();
-        if (error || !data) throw new Error('لم يتم العثور على هذا الإصدار.');
+        if (error || !data) throw new Error('لم يتم العثور على هذا العدد.');
         issue = data;
       }
 
@@ -413,13 +536,12 @@
         dl.style.display = 'inline-flex';
       }
 
-      // Increment view counter in Supabase (non-sample issues)
       if (isConfigured && !issue.is_sample && issue.id) {
         client.rpc('pharmag_increment_views', { target_id: issue.id }).then(() => {});
       }
 
       if (issue.type === 'pdf' && issue.pdf_url) {
-        loaderText.textContent = 'جاري تحميل ملف المجلة (PDF)...';
+        loaderText.textContent = 'جاري تحميل ملف العدد (PDF)...';
         pdfDoc = await window.pdfjsLib.getDocument({ url: issue.pdf_url, withCredentials: false }).promise;
         totalRealPages = pdfDoc.numPages;
 
@@ -449,15 +571,14 @@
         buildThumbnails();
         initFlipbookInstance(1);
       } else {
-        throw new Error('لا توجد صفحات صالحة للعرض في هذا الإصدار.');
+        throw new Error('لا توجد صفحات صالحة للعرض في هذا العدد.');
       }
 
       loader.classList.add('hidden');
     } catch (err) {
       loader.innerHTML = `
-        <div style="font-size:2.4rem;">📖</div>
-        <div style="font-weight:800;font-size:1.1rem;">${err.message || 'تعذر فتح الإصدار'}</div>
-        <a href="./index.html" class="back-btn" style="margin-top:0.5rem;">العودة إلى الرئيسية</a>
+        <div style="font-weight:700;font-size:1.05rem;">${err.message || 'تعذر فتح العدد'}</div>
+        <a href="./index.html" class="back-btn" style="margin-top:0.5rem;">العودة إلى الأرشيف</a>
       `;
     }
   }

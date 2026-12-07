@@ -2,12 +2,12 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0" />
-  <title>قارئ المجلة التفاعلي | PHARMagazine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0" />
+  <title>قارئ المجلة | PHARMagazine</title>
   <link rel="icon" type="image/jpeg" href="./assets/logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./css/reader.css" />
 </head>
 <body>
@@ -15,9 +15,9 @@
     <!-- Top Toolbar -->
     <header class="reader-topbar">
       <div class="topbar-right">
-        <a href="./index.html" class="back-btn" title="العودة للمكتبة">
-          <span>→</span>
-          <span class="btn-label-desktop">المكتبة</span>
+        <a href="./index.html" class="back-btn" title="العودة للأرشيف">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          <span class="btn-label-desktop">الأرشيف</span>
         </a>
         <div class="reader-brand">
           <img src="./assets/logo.jpg" alt="PHARMagazine" />
@@ -29,52 +29,67 @@
       </div>
 
       <div class="topbar-actions">
-        <button id="thumbsToggleBtn" class="tool-btn" title="فهرس الصفحات">
-          <span>📑</span>
+        <button id="thumbsToggleBtn" class="tool-btn" title="فهرس الصفحات" aria-label="فهرس الصفحات">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
           <span class="btn-label-desktop">الصفحات</span>
         </button>
-        <button id="soundToggleBtn" class="tool-btn active" title="صوت تقليب الورق">
-          <span id="soundIcon">🔊</span>
+
+        <button id="soundToggleBtn" class="tool-btn active" title="صوت تقليب الورق" aria-label="صوت تقليب الورق">
+          <svg id="soundOnIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          <svg id="soundOffIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
         </button>
-        <button id="shareBtn" class="tool-btn" title="مشاركة رابط الإصدار">
-          <span>🔗</span>
+
+        <button id="shareBtn" class="tool-btn" title="نسخ رابط العدد" aria-label="مشاركة">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
           <span class="btn-label-desktop">مشاركة</span>
         </button>
+
         <a id="downloadBtn" href="#" target="_blank" rel="noopener noreferrer" download class="tool-btn" style="display:none;" title="تحميل ملف PDF">
-          <span>⬇️</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
           <span class="btn-label-desktop">PDF</span>
         </a>
-        <button id="fullscreenBtn" class="tool-btn" title="ملء الشاشة">
-          <span>⛶</span>
+
+        <button id="fullscreenBtn" class="tool-btn" title="ملء الشاشة" aria-label="ملء الشاشة">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </button>
       </div>
     </header>
 
     <!-- Main Flipbook Stage -->
     <main class="reader-stage" id="readerStage">
-      <div id="flipHint" class="flip-hint">اسحب طرف الصفحة أو اضغط على الحواف لتقليب المجلة ككتاب حقيقي 📖</div>
+      <div id="flipHint" class="flip-hint">اسحب طرف الصفحة أو استخدم الأزرار للتقليب</div>
 
       <button id="prevArrow" class="side-arrow right" aria-label="الصفحة السابقة" title="الصفحة السابقة">›</button>
       <button id="nextArrow" class="side-arrow left" aria-label="الصفحة التالية" title="الصفحة التالية">‹</button>
 
-      <div class="zoom-container" id="zoomContainer">
-        <div id="flipbook"></div>
+      <div class="zoom-spacer" id="zoomSpacer">
+        <div class="zoom-container" id="zoomContainer">
+          <div id="flipbook"></div>
+        </div>
       </div>
 
       <div id="readerLoader" class="reader-loader">
         <div class="spinner"></div>
-        <div id="loaderText" style="font-weight:700;font-size:1rem;">جاري تجهيز صفحات المجلة...</div>
-        <div style="font-size:0.84rem;color:var(--text-muted);">PHARMagazine • تجربة تصفح واقعية</div>
+        <div id="loaderText" style="font-weight:600;font-size:0.95rem;">جاري تجهيز صفحات العدد...</div>
+        <div style="font-size:0.8rem;color:var(--text-muted);">PHARMagazine</div>
       </div>
     </main>
+
+    <!-- Floating HUD shown in Fullscreen mode (especially mobile!) -->
+    <div class="fullscreen-hud" id="fullscreenHud">
+      <button id="fsPrevBtn" class="tool-btn" title="السابق">السابق</button>
+      <span id="fsPageIndicator" style="font-size:0.78rem;font-weight:600;padding:0 0.4rem;white-space:nowrap;">1 / 1</span>
+      <button id="fsNextBtn" class="tool-btn" title="التالي">التالي</button>
+      <button id="fsExitBtn" class="tool-btn active" title="إنهاء ملء الشاشة">إنهاء</button>
+    </div>
 
     <!-- Bottom Controls Dock -->
     <footer class="reader-dock">
       <div class="dock-group">
-        <button id="firstPageBtn" class="tool-btn" title="الغلاف الأول">⏭</button>
-        <button id="prevPageBtn" class="tool-btn" title="السابق">السابق</button>
-        <button id="nextPageBtn" class="tool-btn" title="التالي">التالي</button>
-        <button id="lastPageBtn" class="tool-btn" title="الصفحة الأخيرة">⏮</button>
+        <button id="firstPageBtn" class="tool-btn" title="الصفحة الأولى">الأولى</button>
+        <button id="prevPageBtn" class="tool-btn" title="الصفحة السابقة">السابق</button>
+        <button id="nextPageBtn" class="tool-btn" title="الصفحة التالية">التالي</button>
+        <button id="lastPageBtn" class="tool-btn" title="الصفحة الأخيرة">الأخيرة</button>
       </div>
 
       <div class="page-slider-wrap">
@@ -84,7 +99,7 @@
 
       <div class="dock-group">
         <button id="zoomOutBtn" class="tool-btn" title="تصغير">−</button>
-        <button id="zoomResetBtn" class="tool-btn en-font" title="إعادة الحجم">100%</button>
+        <button id="zoomResetBtn" class="tool-btn en-sans" title="إعادة الحجم">100%</button>
         <button id="zoomInBtn" class="tool-btn" title="تكبير">+</button>
         <span class="reader-credit reader-credit-desktop">MADE BY @dr0ghost</span>
       </div>
@@ -93,8 +108,8 @@
     <!-- Thumbnails Drawer -->
     <aside id="thumbsDrawer" class="thumbs-drawer" aria-hidden="true">
       <div class="thumbs-header">
-        <span>مصغّرات الصفحات</span>
-        <button id="closeThumbsBtn" class="tool-btn" style="height:32px;min-width:32px;">✕</button>
+        <span>فهرس الصفحات</span>
+        <button id="closeThumbsBtn" class="tool-btn" style="height:30px;min-width:30px;">✕</button>
       </div>
       <div id="thumbsGrid" class="thumbs-grid"></div>
     </aside>
