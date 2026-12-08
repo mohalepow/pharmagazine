@@ -287,6 +287,33 @@
     }
   }
 
+  const FALLBACK_TWEETS = [
+    {
+      id: '2129929482266157258',
+      url: 'https://x.com/pharmagazine1/status/2129929482266157258',
+      text: '#PHARMagazine10',
+      createdAt: '2026-12-07T13:22:15.000Z',
+      imageUrl: 'https://pbs.twimg.com/media/HY8HklWXkAAcsS9?format=jpg',
+      isPinned: false,
+    },
+    {
+      id: '2129619397966749790',
+      url: 'https://x.com/pharmagazine1/status/2129619397966749790',
+      text: '#PHARMagazine10 ⏳⏳',
+      createdAt: '2026-12-06T16:50:05.000Z',
+      imageUrl: 'https://pbs.twimg.com/media/HY3tjXwW8AAFSrX?format=jpg',
+      isPinned: false,
+    },
+    {
+      id: '2104585715699069328',
+      url: 'https://x.com/pharmagazine1/status/2104585715699069328',
+      text: 'وها نحن اليوم نُتمّ هذه الرحلة بتدشين العدد التاسع من PharMAgazine، ونضع بين أيديكم ثمرةَ ما اجتمعت عليه الأقلام، وتآلفت من أجله الجهود.\n\nonline.fliphtml5.com/Suha0612/mhox/\n\n#PHARMagazine9',
+      createdAt: '2026-09-28T14:55:10.000Z',
+      imageUrl: 'https://pbs.twimg.com/media/HTT9jSsXsAAEcHU?format=jpg',
+      isPinned: true,
+    },
+  ];
+
   function renderTweetCard(tweet, isLatest) {
     const hasMedia = Boolean(tweet.imageUrl);
     const cardClass = isLatest
@@ -294,7 +321,7 @@
       : 'tweet-card';
     const safeUrl = escapeHtml(tweet.url || 'https://x.com/pharmagazine1');
     const safeText = escapeHtml(tweet.text || '').replace(
-      /(#[\p{L}\p{N}_]+)/gu,
+      /(#[^\s#.,!?]+)/g,
       '<span style="color:var(--logo-blue);font-weight:600;">$1</span>'
     );
 
@@ -328,6 +355,18 @@
     `;
   }
 
+  function renderTweetsList(tweets) {
+    const container = document.getElementById('tweetsLayout');
+    if (!container) return;
+    const list = Array.isArray(tweets) && tweets.length > 0 ? tweets.slice(0, 3) : FALLBACK_TWEETS;
+    const [latest, ...previousTwo] = list;
+    const prevHtml =
+      previousTwo.length > 0
+        ? `<div class="tweets-subgrid">${previousTwo.map((t) => renderTweetCard(t, false)).join('')}</div>`
+        : '';
+    container.innerHTML = renderTweetCard(latest, true) + prevHtml;
+  }
+
   async function loadTweets() {
     const container = document.getElementById('tweetsLayout');
     if (!container) return;
@@ -335,22 +374,10 @@
       const res = await fetch(`./data/tweets.json?t=${Date.now()}`, { cache: 'no-store' });
       if (!res.ok) throw new Error('No tweets feed');
       const data = await res.json();
-      const tweets = Array.isArray(data.tweets) ? data.tweets.slice(0, 3) : [];
-      if (tweets.length === 0) {
-        container.innerHTML = '<div class="empty-state">لا توجد تغريدات متاحة حالياً.</div>';
-        return;
-      }
-
-      const [latest, ...previousTwo] = tweets;
-      const prevHtml =
-        previousTwo.length > 0
-          ? `<div class="tweets-subgrid">${previousTwo.map((t) => renderTweetCard(t, false)).join('')}</div>`
-          : '';
-
-      container.innerHTML = renderTweetCard(latest, true) + prevHtml;
+      renderTweetsList(data && data.tweets ? data.tweets : FALLBACK_TWEETS);
     } catch (err) {
-      console.error('Tweets load error:', err);
-      container.innerHTML = '<div class="empty-state">تعذر تحميل التغريدات حالياً.</div>';
+      console.warn('Using fallback tweets:', err.message);
+      renderTweetsList(FALLBACK_TWEETS);
     }
   }
 
