@@ -75,6 +75,9 @@
         <button class="nav-item" data-tab="tweetsTab">
           <span>آخر التغريدات</span>
         </button>
+        <button class="nav-item" data-tab="committeeTab">
+          <span>قائمة اللجنة</span>
+        </button>
         <button class="nav-item" data-tab="messagesTab">
           <span>الرسائل والمشاركات</span>
           <span id="unreadBadge" class="nav-badge" style="display:none;">0</span>
@@ -320,7 +323,60 @@
         </div>
       </section>
 
-      <!-- Tab 3: Messages -->
+      <!-- Tab 3: Committee / Admins Management -->
+      <section id="committeeTab" class="tab-panel hidden">
+        <div class="page-header">
+          <div>
+            <h2>قائمة لجنة الإدارة</h2>
+            <p style="color:var(--muted);font-size:0.88rem;">استعراض جميع أعضاء الإدارة المصرح لهم بدخول لوحة التحرير وإضافة أو إزالة الأعضاء مباشرة</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>إضافة عضو جديد للجنة الإدارة</span>
+          </div>
+          <form id="addAdminForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="adminNameInput">اسم العضو</label>
+                <input id="adminNameInput" type="text" class="input-field" placeholder="مثال: د. عبدالله القحطاني" />
+              </div>
+              <div class="form-group">
+                <label for="adminRoleInput">المنصب / الدور</label>
+                <input id="adminRoleInput" type="text" class="input-field" value="عضو لجنة التحرير" placeholder="رئيس التحرير / محرر / مصمم" />
+              </div>
+              <div class="form-group">
+                <label for="adminEmailInput">البريد الإلكتروني *</label>
+                <input id="adminEmailInput" type="email" class="input-field en-font" required placeholder="member@example.com" dir="ltr" />
+              </div>
+              <div class="form-group">
+                <label for="adminPassInput">كلمة المرور (لحساب جديد — 6 أحرف على الأقل)</label>
+                <input id="adminPassInput" type="password" class="input-field" minlength="6" placeholder="اتركها فارغة إذا كان لديه حساب مسبقاً" />
+              </div>
+            </div>
+            <p style="font-size:0.8rem;color:var(--muted);margin-top:0.65rem;line-height:1.6;">
+              عند إدخال كلمة مرور، سيتم إنشاء حساب الدخول للعضو تلقائياً في Supabase Auth ومنحه صلاحية الإدارة فوراً دون تسجيل خروجك. (إذا كانت خاصية تأكيد البريد مفعّلة في Supabase سيصله رابط تفعيل، أو يمكنك تفعيله من Authentication → Users).
+            </p>
+            <div style="margin-top:1rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+              <button type="submit" id="addAdminBtn" class="btn btn-primary">إضافة إلى لجنة الإدارة</button>
+              <div id="addAdminStatus"></div>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>أعضاء الإدارة الحاليون (<span id="committeeCount">0</span>)</span>
+            <button id="refreshCommitteeBtn" class="btn btn-outline btn-sm">تحديث</button>
+          </div>
+          <div id="committeeList" class="issues-list">
+            <div style="color:var(--muted);text-align:center;padding:1.5rem;">جاري التحميل...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 4: Messages -->
       <section id="messagesTab" class="tab-panel hidden">
         <div class="page-header">
           <div>
@@ -452,9 +508,9 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./js/config.js?v=4"></script>
-  <script src="./js/supabase-client.js?v=4"></script>
+  <script src="./js/config.js?v=5"></script>
+  <script src="./js/supabase-client.js?v=5"></script>
   <script src="./vendor/pdfjs/pdf.min.js"></script>
-  <script src="./js/admin.js?v=4"></script>
+  <script src="./js/admin.js?v=5"></script>
 </body>
 </html>

@@ -43,7 +43,11 @@
     loginScreen.classList.remove('hidden');
   }
 
+  let currentAdminEmail = '';
+
   async function verifyAdminAccess() {
+    const { data: userData } = await client.auth.getUser();
+    currentAdminEmail = (userData && userData.user && userData.user.email ? userData.user.email : '').toLowerCase();
     const { data, error } = await client.rpc('pharmag_is_admin');
     if (error || !data) {
       await client.auth.signOut();
@@ -359,7 +363,7 @@
   });
 
   async function loadDashboardData() {
-    await Promise.all([loadIssues(), loadMessages(), loadSettings(), loadAdminTweets()]);
+    await Promise.all([loadIssues(), loadMessages(), loadSettings(), loadAdminTweets(), loadCommittee()]);
   }
 
   async function loadIssues() {
@@ -801,6 +805,136 @@
 
   const refreshTweetsBtn = document.getElementById('refreshTweetsBtn');
   if (refreshTweetsBtn) refreshTweetsBtn.addEventListener('click', loadAdminTweets);
+
+  // ==================== COMMITTEE / ADMINS MANAGEMENT ====================
+  async function loadCommittee() {
+    const container = document.getElementById('committeeList');
+    const countEl = document.getElementById('committeeCount');
+    if (!container) return;
+
+    const { data, error } = await client
+      .from('pharmag_admins')
+      .select('*')
+      .order('created_at', { ascending: true });
+
+    if (error) {
+      container.innerHTML =
+        '<div style="color:var(--muted);text-align:center;padding:1.2rem;">لتفعيل قائمة اللجنة من الموقع، نفّذ ملف <code class="en-font">supabase/add-committee.sql</code> في Supabase SQL Editor.</div>';
+      return;
+    }
+
+    const list = data || [];
+    if (countEl) countEl.textContent = String(list.length);
+
+    if (list.length === 0) {
+      container.innerHTML = '<div style="color:var(--muted);text-align:center;padding:1.5rem;">لا يوجد أعضاء مسجلون.</div>';
+      return;
+    }
+
+    container.innerHTML = list
+      .map((member) => {
+        const isMe = member.email.toLowerCase() === currentAdminEmail;
+        return `
+        <div class="issue-row">
+          <div class="issue-row-main">
+            <div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.2rem;">
+                <strong>${escapeHtml(member.full_name || member.email)}</strong>
+                <span class="pill-tag">${escapeHtml(member.role || 'عضو لجنة التحرير')}</span>
+                ${isMe ? '<span class="pill-tag featured">حسابك الحالي</span>' : ''}
+              </div>
+              <div class="en-font" style="font-size:0.82rem;color:var(--muted);" dir="ltr">
+                ${escapeHtml(member.email)}
+              </div>
+            </div>
+          </div>
+          <div class="issue-row-actions">
+            ${
+              isMe
+                ? '<span style="font-size:0.78rem;color:var(--muted);">لا يمكن حذف حسابك</span>'
+                : `<button type="button" class="btn btn-danger btn-sm" data-del-admin="${escapeHtml(member.email)}">إزالة الصلاحية</button>`
+            }
+          </div>
+        </div>
+      `;
+      })
+      .join('');
+
+    container.querySelectorAll('[data-del-admin]').forEach((btn) =>
+      btn.addEventListener('click', () => removeCommitteeMember(btn.dataset.delAdmin))
+    );
+  }
+
+  async function removeCommitteeMember(email) {
+    if (!confirm(`هل أنت متأكد من إزالة صلاحية الإدارة عن (${email})؟`)) return;
+    const { error } = await client.from('pharmag_admins').delete().eq('email', email);
+    if (error) {
+      alert(error.message || 'تعذرت إزالة العضو.');
+      return;
+    }
+    await loadCommittee();
+  }
+
+  const addAdminForm = document.getElementById('addAdminForm');
+  if (addAdminForm) {
+    addAdminForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('addAdminStatus');
+      const btn = document.getElementById('addAdminBtn');
+      status.textContent = '';
+      btn.disabled = true;
+
+      try {
+        const fullName = document.getElementById('adminNameInput').value.trim();
+        const role = document.getElementById('adminRoleInput').value.trim() || 'عضو لجنة التحرير';
+        const email = document.getElementById('adminEmailInput').value.trim().toLowerCase();
+        const password = document.getElementById('adminPassInput').value;
+
+        // 1. Add email to pharmag_admins table
+        const { error: dbErr } = await client
+          .from('pharmag_admins')
+          .upsert({ email, full_name: fullName, role }, { onConflict: 'email' });
+
+        if (dbErr) throw dbErr;
+
+        // 2. If password provided, create their Supabase Auth account using a temporary non-persistent client
+        // so the current admin stays logged in!
+        let authNote = '';
+        if (password) {
+          const cfg = window.PHARMAG_CONFIG || {};
+          const tempClient = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, {
+            auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+          });
+          const { data: signUpData, error: signUpErr } = await tempClient.auth.signUp({ email, password });
+          if (signUpErr) {
+            if (/already registered|exists/i.test(signUpErr.message)) {
+              authNote = ' (الحساب موجود مسبقاً في Auth وتم منحه صلاحية الإدارة).';
+            } else {
+              authNote = ` (تمت إضافته للجنة، لكن تنبيه Auth: ${signUpErr.message}).`;
+            }
+          } else if (signUpData && signUpData.user && !signUpData.session) {
+            authNote = ' — تم إنشاء الحساب (إذا كان تأكيد البريد مفعّلاً سيصله رابط التفعيل، أو فعّله من Authentication → Users).';
+          } else {
+            authNote = ' — تم إنشاء حساب الدخول بنجاح ويمكنه الدخول فوراً!';
+          }
+        }
+
+        status.className = 'success-msg';
+        status.textContent = `تمت إضافة (${email}) إلى لجنة الإدارة بنجاح${authNote}`;
+        addAdminForm.reset();
+        document.getElementById('adminRoleInput').value = 'عضو لجنة التحرير';
+        await loadCommittee();
+      } catch (err) {
+        status.className = 'error-msg';
+        status.textContent = err.message || 'تأكد من تشغيل supabase/add-committee.sql في Supabase أولاً.';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+
+  const refreshCommitteeBtn = document.getElementById('refreshCommitteeBtn');
+  if (refreshCommitteeBtn) refreshCommitteeBtn.addEventListener('click', loadCommittee);
 
   document.getElementById('settingsForm').addEventListener('submit', async (e) => {
     e.preventDefault();
