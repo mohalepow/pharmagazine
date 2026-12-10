@@ -72,6 +72,9 @@
         <button class="nav-item active" data-tab="issuesTab">
           <span>إدارة الإصدارات</span>
         </button>
+        <button class="nav-item" data-tab="tweetsTab">
+          <span>آخر التغريدات</span>
+        </button>
         <button class="nav-item" data-tab="messagesTab">
           <span>الرسائل والمشاركات</span>
           <span id="unreadBadge" class="nav-badge" style="display:none;">0</span>
@@ -236,7 +239,88 @@
         </div>
       </section>
 
-      <!-- Tab 2: Messages -->
+      <!-- Tab 2: Tweets Management & Auto-Sync Feed -->
+      <section id="tweetsTab" class="tab-panel hidden">
+        <div class="page-header">
+          <div>
+            <h2>إدارة آخر تغريدات المجلة</h2>
+            <p style="color:var(--muted);font-size:0.88rem;">اربط رابط تحديث تلقائي (RSS.app) أو أضف تغريدات المجلة مباشرة لتظهر الأحدث في الأعلى وتحتها آخر اثنتين</p>
+          </div>
+        </div>
+
+        <!-- Option A: Auto-Sync RSS.app JSON/RSS Feed -->
+        <div class="card">
+          <div class="card-title">
+            <span>التحديث التلقائي المباشر (رابط RSS.app JSON / RSS)</span>
+          </div>
+          <p style="font-size:0.84rem;color:var(--muted);margin-bottom:0.9rem;line-height:1.65;">
+            للتحديث التلقائي 100% بدون تدخل يدوي: أنشئ Feed لحساب <code class="en-font">https://x.com/pharmagazine1</code> في موقع <a href="https://rss.app" target="_blank" rel="noopener noreferrer" style="color:var(--ink);font-weight:700;text-decoration:underline;">rss.app</a> ثم انسخ رابط <strong>JSON Feed</strong> (أو RSS) والصقه هنا. عند ترك الحقل فارغاً، يعرض الموقع التغريدات المضافة بالأسفل.
+          </p>
+          <form id="tweetFeedForm">
+            <div class="form-grid">
+              <div class="form-group full">
+                <label for="tweetsFeedUrl">رابط الـ Feed التلقائي (اختياري)</label>
+                <input id="tweetsFeedUrl" type="url" class="input-field en-font" placeholder="https://rss.app/feeds/v1.1/xxxxxxxx.json" dir="ltr" />
+              </div>
+            </div>
+            <div style="margin-top:0.9rem;display:flex;align-items:center;gap:0.85rem;flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary">حفظ رابط التحديث التلقائي</button>
+              <div id="tweetFeedStatus"></div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Option B: Manual Quick Publish -->
+        <div class="card">
+          <div class="card-title">
+            <span>إضافة تغريدة جديدة (تظهر فوراً كأحدث تغريدة)</span>
+          </div>
+          <form id="addTweetForm">
+            <div class="form-grid">
+              <div class="form-group full">
+                <label for="tweetUrl">رابط التغريدة على منصة X *</label>
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                  <input id="tweetUrl" type="url" class="input-field en-font" required placeholder="https://x.com/pharmagazine1/status/..." dir="ltr" style="flex:1;min-width:220px;" />
+                  <button type="button" id="fetchTweetTextBtn" class="btn btn-outline">جلب النص تلقائياً</button>
+                </div>
+              </div>
+              <div class="form-group full">
+                <label for="tweetText">نص التغريدة *</label>
+                <textarea id="tweetText" rows="3" class="input-field" required placeholder="اكتب نص التغريدة أو اضغط (جلب النص تلقائياً)..."></textarea>
+              </div>
+              <div class="form-group">
+                <label for="tweetImageFile">رفع صورة التغريدة (اختياري)</label>
+                <input id="tweetImageFile" type="file" accept="image/*" class="input-field" />
+              </div>
+              <div class="form-group">
+                <label for="tweetImageUrl">أو رابط صورة مباشر (اختياري)</label>
+                <input id="tweetImageUrl" type="url" class="input-field en-font" placeholder="https://pbs.twimg.com/media/..." dir="ltr" />
+              </div>
+              <div class="form-group">
+                <label for="tweetDate">تاريخ ووقت النشر</label>
+                <input id="tweetDate" type="datetime-local" class="input-field" />
+              </div>
+            </div>
+            <div style="margin-top:1rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+              <button type="submit" id="publishTweetBtn" class="btn btn-primary">نشر التغريدة في الموقع</button>
+              <div id="addTweetStatus"></div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Saved Tweets List -->
+        <div class="card">
+          <div class="card-title">
+            <span>التغريدات المحفوظة (أحدث 3 تظهر في الصفحة الرئيسية)</span>
+            <button id="refreshTweetsBtn" class="btn btn-outline btn-sm">تحديث</button>
+          </div>
+          <div id="adminTweetsList" class="issues-list">
+            <div style="color:var(--muted);text-align:center;padding:1.5rem;">جاري التحميل...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Messages -->
       <section id="messagesTab" class="tab-panel hidden">
         <div class="page-header">
           <div>
@@ -368,9 +452,9 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./js/config.js"></script>
-  <script src="./js/supabase-client.js"></script>
+  <script src="./js/config.js?v=4"></script>
+  <script src="./js/supabase-client.js?v=4"></script>
   <script src="./vendor/pdfjs/pdf.min.js"></script>
-  <script src="./js/admin.js"></script>
+  <script src="./js/admin.js?v=4"></script>
 </body>
 </html>

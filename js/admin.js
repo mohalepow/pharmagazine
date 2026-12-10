@@ -359,7 +359,7 @@
   });
 
   async function loadDashboardData() {
-    await Promise.all([loadIssues(), loadMessages(), loadSettings()]);
+    await Promise.all([loadIssues(), loadMessages(), loadSettings(), loadAdminTweets()]);
   }
 
   async function loadIssues() {
@@ -579,7 +579,228 @@
     document.getElementById('setBio').value = data.bio || '';
     document.getElementById('setEmail').value = data.email || '';
     document.getElementById('setXUrl').value = data.x_url || '';
+    const feedInput = document.getElementById('tweetsFeedUrl');
+    if (feedInput) feedInput.value = data.tweets_feed_url || '';
   }
+
+  // ==================== TWEETS MANAGEMENT ====================
+  let tweetsCache = [];
+
+  function setDefaultTweetDateTime() {
+    const dt = document.getElementById('tweetDate');
+    if (!dt) return;
+    const now = new Date();
+    now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+    dt.value = now.toISOString().slice(0, 16);
+  }
+  setDefaultTweetDateTime();
+
+  // Save Auto-Sync RSS.app JSON/RSS Feed URL
+  const tweetFeedForm = document.getElementById('tweetFeedForm');
+  if (tweetFeedForm) {
+    tweetFeedForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('tweetFeedStatus');
+      status.textContent = '';
+      const urlVal = document.getElementById('tweetsFeedUrl').value.trim();
+      const { error } = await client
+        .from('pharmag_settings')
+        .upsert({
+          id: 1,
+          tweets_feed_url: urlVal,
+          updated_at: new Date().toISOString(),
+        });
+      if (error) {
+        status.className = 'error-msg';
+        status.textContent = error.message;
+      } else {
+        status.className = 'success-msg';
+        status.textContent = urlVal
+          ? 'تم حفظ رابط التحديث التلقائي بنجاح.'
+          : 'تم مسح الرابط — سيعرض الموقع التغريدات المضافة يدوياً بالأسفل.';
+      }
+    });
+  }
+
+  // Fetch tweet text automatically via X official oEmbed JSONP
+  const fetchTweetTextBtn = document.getElementById('fetchTweetTextBtn');
+  if (fetchTweetTextBtn) {
+    fetchTweetTextBtn.addEventListener('click', () => {
+      const rawUrl = document.getElementById('tweetUrl').value.trim();
+      const status = document.getElementById('addTweetStatus');
+      if (!rawUrl) {
+        status.className = 'error-msg';
+        status.textContent = 'الصق رابط التغريدة أولاً.';
+        return;
+      }
+      status.className = '';
+      status.textContent = 'جاري جلب نص التغريدة...';
+      fetchTweetTextBtn.disabled = true;
+
+      const cbName = `pharmagOembed_${Date.now()}`;
+      const script = document.createElement('script');
+      const cleanup = () => {
+        delete window[cbName];
+        if (script.parentNode) script.parentNode.removeChild(script);
+        fetchTweetTextBtn.disabled = false;
+      };
+
+      const timer = setTimeout(() => {
+        cleanup();
+        status.className = 'error-msg';
+        status.textContent = 'تعذر الجلب التلقائي — يمكنك لصق النص يدوياً.';
+      }, 8000);
+
+      window[cbName] = (data) => {
+        clearTimeout(timer);
+        cleanup();
+        if (data && data.html) {
+          const tmp = document.createElement('div');
+          tmp.innerHTML = data.html;
+          const p = tmp.querySelector('p');
+          if (p) {
+            // Preserve line breaks
+            p.querySelectorAll('br').forEach((br) => br.replaceWith('\n'));
+            const extracted = (p.textContent || '').trim();
+            if (extracted) {
+              document.getElementById('tweetText').value = extracted;
+              status.className = 'success-msg';
+              status.textContent = 'تم جلب نص التغريدة بنجاح.';
+              return;
+            }
+          }
+        }
+        status.className = 'error-msg';
+        status.textContent = 'لم يتم العثور على نص في الرابط — يمكنك كتابته يدوياً.';
+      };
+
+      script.src = `https://publish.twitter.com/oembed?url=${encodeURIComponent(rawUrl)}&omit_script=true&callback=${cbName}`;
+      script.onerror = () => {
+        clearTimeout(timer);
+        cleanup();
+        status.className = 'error-msg';
+        status.textContent = 'تعذر الاتصال بخدمة X — يمكنك لصق النص يدوياً.';
+      };
+      document.body.appendChild(script);
+    });
+  }
+
+  // Publish new tweet to Supabase pharmag_tweets
+  const addTweetForm = document.getElementById('addTweetForm');
+  if (addTweetForm) {
+    addTweetForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('addTweetStatus');
+      const btn = document.getElementById('publishTweetBtn');
+      status.textContent = '';
+      btn.disabled = true;
+
+      try {
+        const tweetUrl = document.getElementById('tweetUrl').value.trim();
+        const text = document.getElementById('tweetText').value.trim();
+        const dateVal = document.getElementById('tweetDate').value;
+        const postedAt = dateVal ? new Date(dateVal).toISOString() : new Date().toISOString();
+
+        let imageUrl = document.getElementById('tweetImageUrl').value.trim() || null;
+        let imagePath = null;
+
+        const imgFile = document.getElementById('tweetImageFile').files[0];
+        if (imgFile) {
+          const ext = (imgFile.name.split('.').pop() || 'jpg').toLowerCase();
+          imagePath = `tweets/${randomId()}.${ext}`;
+          imageUrl = await uploadToStorage(imagePath, imgFile, imgFile.type || 'image/jpeg');
+        }
+
+        const { error } = await client.from('pharmag_tweets').insert({
+          tweet_url: tweetUrl,
+          text,
+          image_url: imageUrl,
+          image_path: imagePath,
+          posted_at: postedAt,
+        });
+
+        if (error) throw error;
+
+        status.className = 'success-msg';
+        status.textContent = 'تم نشر التغريدة وستظهر الآن كأحدث تغريدة في الموقع.';
+        addTweetForm.reset();
+        setDefaultTweetDateTime();
+        await loadAdminTweets();
+      } catch (err) {
+        status.className = 'error-msg';
+        status.textContent = err.message || 'تأكد من تشغيل كود supabase/add-tweets.sql في Supabase أولاً.';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+
+  async function loadAdminTweets() {
+    const container = document.getElementById('adminTweetsList');
+    if (!container) return;
+    const { data, error } = await client
+      .from('pharmag_tweets')
+      .select('*')
+      .order('posted_at', { ascending: false })
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      container.innerHTML =
+        '<div style="color:var(--muted);text-align:center;padding:1.2rem;">لتفعيل إدارة التغريدات، نفّذ ملف <code class="en-font">supabase/add-tweets.sql</code> في Supabase SQL Editor.</div>';
+      return;
+    }
+
+    tweetsCache = data || [];
+    if (tweetsCache.length === 0) {
+      container.innerHTML =
+        '<div style="color:var(--muted);text-align:center;padding:1.5rem;">لا توجد تغريدات مضافة في قاعدة البيانات بعد. أضف أول تغريدة من النموذج أعلاه.</div>';
+      return;
+    }
+
+    container.innerHTML = tweetsCache
+      .map(
+        (t, idx) => `
+      <div class="issue-row">
+        <div class="issue-row-main">
+          ${t.image_url ? `<img src="${escapeHtml(t.image_url)}" alt="صورة التغريدة" class="issue-row-cover" style="height:56px;width:56px;" />` : ''}
+          <div>
+            <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.2rem;">
+              ${idx === 0 ? '<span class="pill-tag featured">أحدث تغريدة</span>' : idx < 3 ? '<span class="pill-tag">تظهر في الرئيسية</span>' : '<span class="pill-tag draft">أرشيف</span>'}
+              <small style="color:var(--muted);">${new Date(t.posted_at || t.created_at).toLocaleString('ar-SA')}</small>
+            </div>
+            <p style="font-size:0.9rem;white-space:pre-line;max-width:56ch;">${escapeHtml(t.text)}</p>
+          </div>
+        </div>
+        <div class="issue-row-actions">
+          <a href="${escapeHtml(t.tweet_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">عرض على X</a>
+          <button type="button" class="btn btn-danger btn-sm" data-del-tweet="${escapeHtml(t.id)}">حذف</button>
+        </div>
+      </div>
+    `
+      )
+      .join('');
+
+    container.querySelectorAll('[data-del-tweet]').forEach((btn) =>
+      btn.addEventListener('click', () => deleteAdminTweet(btn.dataset.delTweet))
+    );
+  }
+
+  async function deleteAdminTweet(id) {
+    if (!confirm('حذف هذه التغريدة؟')) return;
+    const item = tweetsCache.find((t) => t.id === id);
+    const { error } = await client.from('pharmag_tweets').delete().eq('id', id);
+    if (error) {
+      alert(error.message);
+      return;
+    }
+    if (item && item.image_path) {
+      await client.storage.from(bucket).remove([item.image_path]);
+    }
+    await loadAdminTweets();
+  }
+
+  const refreshTweetsBtn = document.getElementById('refreshTweetsBtn');
+  if (refreshTweetsBtn) refreshTweetsBtn.addEventListener('click', loadAdminTweets);
 
   document.getElementById('settingsForm').addEventListener('submit', async (e) => {
     e.preventDefault();

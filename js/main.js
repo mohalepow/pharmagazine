@@ -92,12 +92,17 @@
     }
   }
 
+  let activeTweetsFeedUrl = '';
+
   async function loadSettings() {
     applySettingsToDOM(DEFAULT_SETTINGS);
     if (!isConfigured) return;
     try {
       const { data, error } = await client.from('pharmag_settings').select('*').eq('id', 1).maybeSingle();
-      if (!error && data) applySettingsToDOM(data);
+      if (!error && data) {
+        applySettingsToDOM(data);
+        activeTweetsFeedUrl = (data.tweets_feed_url || '').trim();
+      }
     } catch (err) {
       console.error('Settings error:', err);
     }
@@ -367,9 +372,102 @@
     container.innerHTML = renderTweetCard(latest, true) + prevHtml;
   }
 
+  async function fetchFromRssOrJsonFeed(feedUrl) {
+    const sep = feedUrl.includes('?') ? '&' : '?';
+    const res = await fetch(`${feedUrl}${sep}_t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) throw new Error('Feed fetch failed');
+    const text = await res.text();
+    const trimmed = text.trim();
+
+    // 1. JSON Feed (e.g. rss.app/feeds/v1.1/xxxx.json)
+    if (trimmed.startsWith('{')) {
+      const json = JSON.parse(trimmed);
+      const items = Array.isArray(json.items) ? json.items : [];
+      return items.slice(0, 3).map((item) => {
+        const plainText = (item.content_text || item.title || '')
+          .replace(/<[^>]+>/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+        let img = item.image || null;
+        if (!img && Array.isArray(item.attachments) && item.attachments[0]) {
+          img = item.attachments[0].url || null;
+        }
+        return {
+          url: item.url || item.id || 'https://x.com/pharmagazine1',
+          text: plainText,
+          createdAt: item.date_published || item.date_modified || '',
+          imageUrl: img,
+        };
+      });
+    }
+
+    // 2. XML RSS Feed
+    const doc = new DOMParser().parseFromString(trimmed, 'text/xml');
+    const nodes = Array.from(doc.querySelectorAll('item')).slice(0, 3);
+    return nodes.map((node) => {
+      const link = node.querySelector('link')?.textContent?.trim() || 'https://x.com/pharmagazine1';
+      const pubDate = node.querySelector('pubDate')?.textContent?.trim() || '';
+      const rawDesc = node.querySelector('description')?.textContent || node.querySelector('title')?.textContent || '';
+      const tmp = document.createElement('div');
+      tmp.innerHTML = rawDesc;
+      const img =
+        node.querySelector('enclosure')?.getAttribute('url') ||
+        tmp.querySelector('img')?.getAttribute('src') ||
+        null;
+      const plainText = (tmp.textContent || '').replace(/\s+/g, ' ').trim();
+      return {
+        url: link,
+        text: plainText,
+        createdAt: pubDate ? new Date(pubDate).toISOString() : '',
+        imageUrl: img,
+      };
+    });
+  }
+
   async function loadTweets() {
     const container = document.getElementById('tweetsLayout');
     if (!container) return;
+
+    // Priority 1: Automatic Live RSS.app JSON/RSS Feed URL (if set in Admin Dashboard)
+    if (activeTweetsFeedUrl) {
+      try {
+        const feedTweets = await fetchFromRssOrJsonFeed(activeTweetsFeedUrl);
+        if (feedTweets && feedTweets.length > 0) {
+          renderTweetsList(feedTweets);
+          return;
+        }
+      } catch (err) {
+        console.warn('Live feed fallback:', err.message);
+      }
+    }
+
+    // Priority 2: Supabase pharmag_tweets table (instant publish from Admin Dashboard)
+    if (isConfigured) {
+      try {
+        const { data, error } = await client
+          .from('pharmag_tweets')
+          .select('*')
+          .order('posted_at', { ascending: false })
+          .order('created_at', { ascending: false })
+          .limit(3);
+
+        if (!error && data && data.length > 0) {
+          renderTweetsList(
+            data.map((t) => ({
+              url: t.tweet_url,
+              text: t.text,
+              createdAt: t.posted_at || t.created_at,
+              imageUrl: t.image_url,
+            }))
+          );
+          return;
+        }
+      } catch (err) {
+        console.warn('Supabase tweets fallback:', err.message);
+      }
+    }
+
+    // Priority 3: Local data/tweets.json -> Priority 4: FALLBACK_TWEETS
     try {
       const res = await fetch(`./data/tweets.json?t=${Date.now()}`, { cache: 'no-store' });
       if (!res.ok) throw new Error('No tweets feed');
@@ -381,9 +479,10 @@
     }
   }
 
-  loadSettings();
-  loadIssues();
-  loadTweets();
-  // Auto-refresh tweets every 5 minutes for visitors keeping the page open
-  setInterval(loadTweets, 5 * 60 * 1000);
+  (async function initPage() {
+    await loadSettings();
+    loadIssues();
+    loadTweets();
+    setInterval(loadTweets, 5 * 60 * 1000);
+  })();
 })();
