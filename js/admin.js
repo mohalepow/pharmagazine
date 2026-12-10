@@ -583,8 +583,6 @@
     document.getElementById('setBio').value = data.bio || '';
     document.getElementById('setEmail').value = data.email || '';
     document.getElementById('setXUrl').value = data.x_url || '';
-    const feedInput = document.getElementById('tweetsFeedUrl');
-    if (feedInput) feedInput.value = data.tweets_feed_url || '';
   }
 
   // ==================== TWEETS MANAGEMENT ====================
@@ -598,33 +596,6 @@
     dt.value = now.toISOString().slice(0, 16);
   }
   setDefaultTweetDateTime();
-
-  // Save Auto-Sync RSS.app JSON/RSS Feed URL
-  const tweetFeedForm = document.getElementById('tweetFeedForm');
-  if (tweetFeedForm) {
-    tweetFeedForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const status = document.getElementById('tweetFeedStatus');
-      status.textContent = '';
-      const urlVal = document.getElementById('tweetsFeedUrl').value.trim();
-      const { error } = await client
-        .from('pharmag_settings')
-        .upsert({
-          id: 1,
-          tweets_feed_url: urlVal,
-          updated_at: new Date().toISOString(),
-        });
-      if (error) {
-        status.className = 'error-msg';
-        status.textContent = error.message;
-      } else {
-        status.className = 'success-msg';
-        status.textContent = urlVal
-          ? 'تم حفظ رابط التحديث التلقائي بنجاح.'
-          : 'تم مسح الرابط — سيعرض الموقع التغريدات المضافة يدوياً بالأسفل.';
-      }
-    });
-  }
 
   // Fetch tweet text automatically via X official oEmbed JSONP
   const fetchTweetTextBtn = document.getElementById('fetchTweetTextBtn');

@@ -242,38 +242,16 @@
         </div>
       </section>
 
-      <!-- Tab 2: Tweets Management & Auto-Sync Feed -->
+      <!-- Tab 2: Tweets Management -->
       <section id="tweetsTab" class="tab-panel hidden">
         <div class="page-header">
           <div>
             <h2>إدارة آخر تغريدات المجلة</h2>
-            <p style="color:var(--muted);font-size:0.88rem;">اربط رابط تحديث تلقائي (RSS.app) أو أضف تغريدات المجلة مباشرة لتظهر الأحدث في الأعلى وتحتها آخر اثنتين</p>
+            <p style="color:var(--muted);font-size:0.88rem;">أضف تغريدات المجلة مباشرة لتظهر الأحدث في الأعلى وتحتها آخر اثنتين</p>
           </div>
         </div>
 
-        <!-- Option A: Auto-Sync RSS.app JSON/RSS Feed -->
-        <div class="card">
-          <div class="card-title">
-            <span>التحديث التلقائي المباشر (رابط RSS.app JSON / RSS)</span>
-          </div>
-          <p style="font-size:0.84rem;color:var(--muted);margin-bottom:0.9rem;line-height:1.65;">
-            للتحديث التلقائي 100% بدون تدخل يدوي: أنشئ Feed لحساب <code class="en-font">https://x.com/pharmagazine1</code> في موقع <a href="https://rss.app" target="_blank" rel="noopener noreferrer" style="color:var(--ink);font-weight:700;text-decoration:underline;">rss.app</a> ثم انسخ رابط <strong>JSON Feed</strong> (أو RSS) والصقه هنا. عند ترك الحقل فارغاً، يعرض الموقع التغريدات المضافة بالأسفل.
-          </p>
-          <form id="tweetFeedForm">
-            <div class="form-grid">
-              <div class="form-group full">
-                <label for="tweetsFeedUrl">رابط الـ Feed التلقائي (اختياري)</label>
-                <input id="tweetsFeedUrl" type="url" class="input-field en-font" placeholder="https://rss.app/feeds/v1.1/xxxxxxxx.json" dir="ltr" />
-              </div>
-            </div>
-            <div style="margin-top:0.9rem;display:flex;align-items:center;gap:0.85rem;flex-wrap:wrap;">
-              <button type="submit" class="btn btn-primary">حفظ رابط التحديث التلقائي</button>
-              <div id="tweetFeedStatus"></div>
-            </div>
-          </form>
-        </div>
-
-        <!-- Option B: Manual Quick Publish -->
+        <!-- Quick Publish -->
         <div class="card">
           <div class="card-title">
             <span>إضافة تغريدة جديدة (تظهر فوراً كأحدث تغريدة)</span>
@@ -508,9 +486,9 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./js/config.js?v=5"></script>
-  <script src="./js/supabase-client.js?v=5"></script>
+  <script src="./js/config.js?v=6"></script>
+  <script src="./js/supabase-client.js?v=6"></script>
   <script src="./vendor/pdfjs/pdf.min.js"></script>
-  <script src="./js/admin.js?v=5"></script>
+  <script src="./js/admin.js?v=6"></script>
 </body>
 </html>
