@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/admin.css" />
+  <link rel="stylesheet" href="./css/admin.css?v=7" />
 </head>
 <body>
   <!-- Login Screen -->
@@ -50,9 +50,10 @@
         <div id="loginError" class="error-msg"></div>
       </form>
 
-      <div style="margin-top:1.2rem;display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;font-size:0.84rem;color:var(--text-muted);">
-        <a href="./index.html" style="color:var(--navy-800);font-weight:700;text-decoration:none;">← العودة للموقع</a>
-        <span class="en-font" style="font-weight:800;color:var(--navy-900);">MADE BY @dr0ghost</span>
+      <div style="margin-top:1.2rem;display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;font-size:0.84rem;color:var(--muted);">
+        <a href="./index.html" style="color:var(--ink);font-weight:700;text-decoration:none;">← العودة للموقع</a>
+        <button type="button" id="loginThemeToggle" class="btn btn-outline btn-sm">الوضع الليلي</button>
+        <span class="en-font" style="font-weight:800;color:var(--ink-strong);">MADE BY @dr0ghost</span>
       </div>
     </div>
   </section>
@@ -88,6 +89,9 @@
       </nav>
 
       <div class="sidebar-footer">
+        <button type="button" id="adminThemeToggle" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.2);">
+          الوضع الليلي
+        </button>
         <a href="./index.html" target="_blank" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.2);">
           معاينة الموقع
         </a>
@@ -318,7 +322,7 @@
             <div class="form-grid">
               <div class="form-group">
                 <label for="adminNameInput">اسم العضو</label>
-                <input id="adminNameInput" type="text" class="input-field" placeholder="مثال: د. عبدالله الراجحي" />
+                <input id="adminNameInput" type="text" class="input-field" placeholder="مثال: د. عبدالله القحطاني" />
               </div>
               <div class="form-group">
                 <label for="adminRoleInput">المنصب / الدور</label>
@@ -485,10 +489,54 @@
     </div>
   </div>
 
+  <!-- Edit Tweet Modal -->
+  <div id="editTweetModal" class="modal">
+    <div class="modal-content">
+      <div class="card-title">
+        <span>تعديل التغريدة</span>
+        <button type="button" id="closeEditTweetModal" class="btn btn-outline btn-sm">✕</button>
+      </div>
+      <form id="editTweetForm">
+        <input id="editTweetId" type="hidden" />
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="editTweetUrl">رابط التغريدة على منصة X *</label>
+            <input id="editTweetUrl" type="url" class="input-field en-font" required dir="ltr" />
+          </div>
+          <div class="form-group full">
+            <label for="editTweetText">نص التغريدة *</label>
+            <textarea id="editTweetText" rows="4" class="input-field" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="editTweetDate">تاريخ ووقت النشر</label>
+            <input id="editTweetDate" type="datetime-local" class="input-field" />
+          </div>
+          <div class="form-group">
+            <label for="editTweetImageUrl">رابط صورة (اختياري)</label>
+            <input id="editTweetImageUrl" type="url" class="input-field en-font" dir="ltr" placeholder="https://..." />
+          </div>
+          <div class="form-group full">
+            <label for="editTweetImageFile">أو رفع صورة جديدة بديلة (اختياري)</label>
+            <input id="editTweetImageFile" type="file" accept="image/*" class="input-field" />
+          </div>
+          <div class="form-group full">
+            <div class="checkbox-row">
+              <label><input id="editTweetRemoveImage" type="checkbox" /> إزالة الصورة المرفقة</label>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:1.2rem;display:flex;justify-content:flex-end;gap:0.6rem;">
+          <button type="button" id="cancelEditTweetBtn" class="btn btn-outline">إلغاء</button>
+          <button type="submit" id="saveEditTweetBtn" class="btn btn-primary">حفظ التعديل</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./js/config.js?v=6"></script>
-  <script src="./js/supabase-client.js?v=6"></script>
+  <script src="./js/config.js?v=7"></script>
+  <script src="./js/supabase-client.js?v=7"></script>
   <script src="./vendor/pdfjs/pdf.min.js"></script>
-  <script src="./js/admin.js?v=6"></script>
+  <script src="./js/admin.js?v=7"></script>
 </body>
 </html>
