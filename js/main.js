@@ -256,12 +256,31 @@
     sendMsgBtn.textContent = 'جاري الإرسال...';
 
     try {
-      const { error } = await client.from('pharmag_messages').insert({
-        name: document.getElementById('msgName').value.trim(),
-        email: document.getElementById('msgEmail').value.trim(),
-        type: document.getElementById('msgType').value,
-        message: document.getElementById('msgContent').value.trim(),
+      const name = document.getElementById('msgName').value.trim();
+      const phone = (document.getElementById('msgPhone')?.value || '').trim();
+      const email = document.getElementById('msgEmail').value.trim();
+      const type = document.getElementById('msgType').value;
+      const message = document.getElementById('msgContent').value.trim();
+
+      let { error } = await client.from('pharmag_messages').insert({
+        name,
+        phone,
+        email,
+        type,
+        message,
       });
+
+      // Fallback if the phone column hasn't been added to Supabase yet
+      if (error && /phone|column/i.test(error.message || '')) {
+        const fallbackMsg = phone ? `رقم الجوال: ${phone}\n\n${message}` : message;
+        ({ error } = await client.from('pharmag_messages').insert({
+          name,
+          email,
+          type,
+          message: fallbackMsg,
+        }));
+      }
+
       if (error) throw error;
       formStatus.textContent = 'تم استلام رسالتك بنجاح. شكراً لتواصلك مع هيئة التحرير.';
       formStatus.classList.add('success');

@@ -3,12 +3,40 @@
   --ink-strong: #091628;
   --ink-soft: #3a4f6b;
   --muted: #68778c;
+  --text-muted: #68778c;
   --logo-blue: #5f96ba;
   --danger: #be123c;
+  --danger-border: #f3c6d0;
   --paper: #f8f7f4;
   --surface: #ffffff;
   --rule: #e2dfd7;
   --rule-strong: #c9c4b8;
+  --sidebar-bg: #091628;
+  --dropzone-hover: #f1efe9;
+  --tag-bg: #e8f1f7;
+  --tag-draft-bg: #e9e6de;
+  color-scheme: light;
+}
+
+html[data-theme='dark'],
+body.dark-mode {
+  --ink: #e8eef5;
+  --ink-strong: #ffffff;
+  --ink-soft: #b8c5d6;
+  --muted: #93a4ba;
+  --text-muted: #93a4ba;
+  --logo-blue: #8ecae6;
+  --danger: #fb7185;
+  --danger-border: rgba(251, 113, 133, 0.4);
+  --paper: #0e141c;
+  --surface: #141c27;
+  --rule: #243142;
+  --rule-strong: #324358;
+  --sidebar-bg: #080c12;
+  --dropzone-hover: #1a2432;
+  --tag-bg: rgba(142, 202, 230, 0.14);
+  --tag-draft-bg: #1e2a3a;
+  color-scheme: dark;
 }
 
 *,
@@ -92,7 +120,7 @@ select {
 
 .input-field:focus {
   border-color: var(--ink);
-  background: #ffffff;
+  background: var(--surface);
 }
 
 .btn {
@@ -117,6 +145,13 @@ select {
   border-color: var(--ink);
 }
 
+[data-theme='dark'] .btn-primary,
+[data-theme='dark'] .btn-accent {
+  background: #e8eef5;
+  color: #091628;
+  border-color: #e8eef5;
+}
+
 .btn-primary:hover,
 .btn-accent:hover {
   opacity: 0.9;
@@ -136,7 +171,7 @@ select {
 .btn-danger {
   background: transparent;
   color: var(--danger);
-  border-color: #f3c6d0;
+  border-color: var(--danger-border);
 }
 
 .btn-danger:hover {
@@ -180,7 +215,7 @@ select {
 }
 
 .sidebar {
-  background: var(--ink-strong);
+  background: var(--sidebar-bg);
   color: #d6e2ef;
   padding: 1.4rem 1.1rem;
   display: flex;
@@ -189,6 +224,7 @@ select {
   position: sticky;
   top: 0;
   height: 100vh;
+  border-left: 1px solid var(--rule);
 }
 
 .sidebar-brand {
@@ -388,7 +424,7 @@ select {
 
 .mode-tab.active {
   background: var(--ink);
-  color: #ffffff;
+  color: var(--surface);
 }
 
 .dropzone {
@@ -404,7 +440,7 @@ select {
 .dropzone:hover,
 .dropzone.dragover {
   border-color: var(--ink);
-  background: #f1efe9;
+  background: var(--dropzone-hover);
 }
 
 .dropzone input[type='file'] {
@@ -513,17 +549,17 @@ select {
   border-radius: 2px;
   font-size: 0.72rem;
   font-weight: 600;
-  background: #e8f1f7;
+  background: var(--tag-bg);
   color: var(--ink);
 }
 
 .pill-tag.featured {
   background: var(--ink);
-  color: #ffffff;
+  color: var(--surface);
 }
 
 .pill-tag.draft {
-  background: #e9e6de;
+  background: var(--tag-draft-bg);
   color: var(--muted);
 }
 

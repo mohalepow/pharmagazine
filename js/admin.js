@@ -13,6 +13,29 @@
   const loginScreen = document.getElementById('loginScreen');
   const adminLayout = document.getElementById('adminLayout');
 
+  // Night Mode / Dark Theme toggle (synced with storefront pharmag_theme)
+  function applyAdminTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.body.classList.toggle('dark-mode', theme === 'dark');
+    localStorage.setItem('pharmag_theme', theme);
+    const label = theme === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي';
+    const b1 = document.getElementById('adminThemeToggle');
+    const b2 = document.getElementById('loginThemeToggle');
+    if (b1) b1.textContent = label;
+    if (b2) b2.textContent = label;
+  }
+
+  applyAdminTheme(localStorage.getItem('pharmag_theme') || 'light');
+  ['adminThemeToggle', 'loginThemeToggle'].forEach((id) => {
+    const btn = document.getElementById(id);
+    if (btn) {
+      btn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyAdminTheme(next);
+      });
+    }
+  });
+
   document.getElementById('issueDate').value = new Date().toISOString().slice(0, 10);
 
   if (!isConfigured) {
@@ -543,7 +566,8 @@
         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.45rem;">
           <div>
             <strong>${escapeHtml(m.name)}</strong>
-            ${m.email ? `<span class="en-font" style="color:var(--text-muted);font-size:0.84rem;margin-right:0.5rem;">(${escapeHtml(m.email)})</span>` : ''}
+            ${m.phone ? `<a href="tel:${escapeHtml(m.phone)}" class="en-font" style="color:var(--logo-blue);font-size:0.84rem;margin-right:0.5rem;font-weight:700;text-decoration:none;" dir="ltr">${escapeHtml(m.phone)}</a>` : ''}
+            ${m.email ? `<span class="en-font" style="color:var(--muted);font-size:0.84rem;margin-right:0.5rem;">(${escapeHtml(m.email)})</span>` : ''}
             <span class="pill-tag" style="margin-right:0.4rem;">${escapeHtml(m.type)}</span>
           </div>
           <div style="display:flex;gap:0.4rem;">
@@ -748,6 +772,7 @@
         </div>
         <div class="issue-row-actions">
           <a href="${escapeHtml(t.tweet_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">عرض على X</a>
+          <button type="button" class="btn btn-outline btn-sm" data-edit-tweet="${escapeHtml(t.id)}">تعديل</button>
           <button type="button" class="btn btn-danger btn-sm" data-del-tweet="${escapeHtml(t.id)}">حذف</button>
         </div>
       </div>
@@ -755,9 +780,97 @@
       )
       .join('');
 
+    container.querySelectorAll('[data-edit-tweet]').forEach((btn) =>
+      btn.addEventListener('click', () => openEditTweetModal(btn.dataset.editTweet))
+    );
+
     container.querySelectorAll('[data-del-tweet]').forEach((btn) =>
       btn.addEventListener('click', () => deleteAdminTweet(btn.dataset.delTweet))
     );
+  }
+
+  // Edit Tweet Modal
+  const editTweetModal = document.getElementById('editTweetModal');
+  function openEditTweetModal(id) {
+    const t = tweetsCache.find((item) => item.id === id);
+    if (!t || !editTweetModal) return;
+    document.getElementById('editTweetId').value = t.id;
+    document.getElementById('editTweetUrl').value = t.tweet_url || '';
+    document.getElementById('editTweetText').value = t.text || '';
+    document.getElementById('editTweetImageUrl').value = t.image_url || '';
+    document.getElementById('editTweetImageFile').value = '';
+    document.getElementById('editTweetRemoveImage').checked = false;
+
+    const dt = document.getElementById('editTweetDate');
+    if (t.posted_at) {
+      const d = new Date(t.posted_at);
+      d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+      dt.value = d.toISOString().slice(0, 16);
+    } else {
+      dt.value = '';
+    }
+    editTweetModal.classList.add('open');
+  }
+
+  function closeEditTweetModal() {
+    if (editTweetModal) editTweetModal.classList.remove('open');
+  }
+
+  const closeEditTweetBtn = document.getElementById('closeEditTweetModal');
+  const cancelEditTweetBtn = document.getElementById('cancelEditTweetBtn');
+  if (closeEditTweetBtn) closeEditTweetBtn.addEventListener('click', closeEditTweetModal);
+  if (cancelEditTweetBtn) cancelEditTweetBtn.addEventListener('click', closeEditTweetModal);
+
+  const editTweetForm = document.getElementById('editTweetForm');
+  if (editTweetForm) {
+    editTweetForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('editTweetId').value;
+      const saveBtn = document.getElementById('saveEditTweetBtn');
+      const existing = tweetsCache.find((item) => item.id === id);
+      saveBtn.disabled = true;
+
+      try {
+        const dateVal = document.getElementById('editTweetDate').value;
+        const updates = {
+          tweet_url: document.getElementById('editTweetUrl').value.trim(),
+          text: document.getElementById('editTweetText').value.trim(),
+          posted_at: dateVal ? new Date(dateVal).toISOString() : existing?.posted_at || new Date().toISOString(),
+        };
+
+        const removeImg = document.getElementById('editTweetRemoveImage').checked;
+        const newImgFile = document.getElementById('editTweetImageFile').files[0];
+        const manualImgUrl = document.getElementById('editTweetImageUrl').value.trim();
+
+        if (removeImg) {
+          if (existing && existing.image_path) {
+            await client.storage.from(bucket).remove([existing.image_path]);
+          }
+          updates.image_url = null;
+          updates.image_path = null;
+        } else if (newImgFile) {
+          const ext = (newImgFile.name.split('.').pop() || 'jpg').toLowerCase();
+          const newPath = `tweets/${randomId()}.${ext}`;
+          updates.image_url = await uploadToStorage(newPath, newImgFile, newImgFile.type || 'image/jpeg');
+          updates.image_path = newPath;
+          if (existing && existing.image_path) {
+            await client.storage.from(bucket).remove([existing.image_path]);
+          }
+        } else {
+          updates.image_url = manualImgUrl || null;
+        }
+
+        const { error } = await client.from('pharmag_tweets').update(updates).eq('id', id);
+        if (error) throw error;
+
+        closeEditTweetModal();
+        await loadAdminTweets();
+      } catch (err) {
+        alert(err.message || 'تعذر حفظ تعديل التغريدة.');
+      } finally {
+        saveBtn.disabled = false;
+      }
+    });
   }
 
   async function deleteAdminTweet(id) {
